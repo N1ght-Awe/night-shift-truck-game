@@ -1,0 +1,12 @@
+case 'rubberQuack':
+        tone(1150,1940,.095,.06,0,'triangle',.04);tone(1350,740,.16,.09,.062,'sine',.09);noise(1900,.06,.074);break;
+      case 'realQuack':
+        for(let s of [0,.165]){
+          tone(361,191,.133,.09,s,'sawtooth',.076);tone(801,481,.105,.038,s+.014,'triangle',.06);
+          noise(630,.1,.05,s);
+        }break;
+      case 'tinDuck':
+        for(let u of [0,.061]){tone(557,455,.14,.12,u,'triangle');tone(1730,1512,.23,.058,u);noise(531,.086,.12,u)}break;
+      case 'tapeRasp':
+        for(let i=0;i<5;i++){noise(850+i*218,.088,.093,.04*i);tone(398+i*47,222,.042,.035,.038*i,'sawtooth')}break;
+      case 'quickBeep':tone(970,1210,.08,.072,.0);tone(1410,1410,.12,.06,.105);break;

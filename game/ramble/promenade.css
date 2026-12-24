@@ -1,0 +1,81 @@
+/* 视角跟随时只显示屏幕中央的准星。账单、地图与暂停菜单保留原鼠标。 */
+#cameraChoice{position:fixed;z-index:289;top:23%;left:50%;padding:.64em 1.21em;border-radius:1em;color:#fff2c9;background:#12283bef;border:1px solid #ffd09170;font:700 clamp(12px,1vw,19px)/1.4 'Microsoft YaHei UI',sans-serif;opacity:0;pointer-events:none;transform:translate(-50%,.7em);transition:opacity .16s,transform .16s}
+#cameraChoice.active{opacity:1;transform:translate(-50%,0)}
+body.lookActive #view{cursor:none!important}
+body.lookActive.lookAlt #view{cursor:move!important}
+body.promenade #shade{background:linear-gradient(180deg,#09183185 0%,transparent 20%,transparent 66%,#0c1c295e 85%,#071326a3)}
+.promenade #plazaHud{font-size:clamp(12px,min(1.12vw,2vh),21px);--up:clamp(10px,2.55vh,38px);--edge:clamp(12px,1.79vw,42px)}
+.promenade #plazaHud [hidden]{display:none!important}
+.promenade .plStation,.promenade .plReceipt{min-height:4.24em;padding:.68em 1.11em;border-radius:1em}
+.promenade .plStation{border-left:.29em solid #ffad50}
+.promenade .plReceipt{gap:1.07em}
+.promenade .plBays{gap:.67em;min-height:2.75em}
+.promenade .plBays i.old{background:#e5ddc0}
+.promenade .plBays i.full{background:#69f5d4}
+.promenade .plMessage{top:calc(var(--up) + 3.68em);max-width:min(48vw,44em);font-size:.96em;z-index:5;color:#fff1c4;background:#422a22e8;white-space:normal;line-height:1.52;border-radius:.77em}
+.stErrand{position:absolute;top:calc(var(--up) + 5.39em);left:var(--edge);background:linear-gradient(112deg,#0a343bef,#102738da);border:1px solid #82f9de4f;border-radius:.91em;padding:.71em .97em;display:flex;align-items:center;gap:.77em;font-size:.926em;color:#fdf2cf;box-shadow:0 .16em .6em #0a193b2e}
+.stErrand b,.stErrand small{display:block}
+.stErrand b{color:#9affde;font-weight:900;letter-spacing:.03em;font-size:1.062em}
+.stErrand small{max-width:17.75em;font-size:.9em;font-weight:580;line-height:1.5;color:#f2ead4;margin-top:.21em}
+.stErrand i,.stErrand kbd{background:#84ecd3!important;font-style:normal;border-radius:.45em!important;color:#123349!important;padding:.24em .49em!important;font-weight:900}
+.stErrand.stDone{border-color:#ffdb7c80;background:#412f26e6}
+.stDone b{color:#ffde8b}
+.promenade .plSide footer{max-width:96%;flex-wrap:wrap;gap:.76em 1.24em;padding:.68em 1.17em}
+.promenade .plHelp{font-size:1.064em;flex-wrap:wrap;white-space:normal;width:max-content;max-width:min(92%,56em);padding:.68em 1.14em;border-radius:1em;gap:.34em .71em}
+.promenade .plHelp small{max-width:32em}
+.promenade #plazaHud .plHelp kbd{color:#072542;background:#a0f1dd;margin-right:.17em}
+.promenade .plSide footer,.promenade .plHelp{z-index:6}
+.stCompass{position:absolute;top:61%;transform:translate(-50%,0);display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.49em;letter-spacing:.03em;font-size:.933em;font-weight:800;text-shadow:0 .1em .25em #0b1328;background:#0c2136df;border:1px solid #e6f6f651;padding:.31em .85em;border-radius:1.6em}
+.stCompass i{display:block;font:900 1.29em/1.01 sans-serif}
+.stPhoto{position:absolute;top:calc(5.66em + var(--up));right:calc(var(--edge) + 1em);margin:0;padding:.54em;border-radius:.34em;box-shadow:0 .7em 2.8em #03112992;background:#fff1d1;transform:rotate(3deg);width:min(25vw,40vh);animation:stPhoto .427s both ease-out;z-index:10}
+.stPhoto img{display:block;width:100%;border-radius:.1em}.stPhoto figcaption{margin:.52em .269em .226em;text-align:center;color:#1f4156;font-size:.892em;text-shadow:none}
+.stTurn{position:absolute;inset:33% 0 auto;text-align:center;font-size:4em;color:#fff0b8;letter-spacing:.04em;text-shadow:.05em .087em 0 #0e3849}
+@keyframes stPhoto{from{opacity:0;transform:translateY(-.9em) rotate(-8deg) scale(.7)}}
+.streetBill .stStamps{display:flex;gap:.35em .58em;flex-wrap:wrap;margin:.81em 0 .36em;font-size:.884em}
+.streetBill .stStamps span{background:#dddfbe;border:1px solid #89a18463;border-radius:.57em;color:#2a5249;padding:.34em .66em}
+.streetBill .billList{max-height:32vh;overflow:auto}
+.streetBill .albumOpen{background:#e8d7af!important;font-size:.97em;color:#183e49!important;box-shadow:none!important;border:.065em solid #ab967159;padding:.38em .91em!important}
+.streetBill footer{flex-wrap:wrap;gap:.45em .76em}
+.stGuide>div{display:flex;align-items:flex-start;gap:1.1em;border-bottom:1px dashed #87633e51;padding:.72em 0;line-height:1.61}
+.stGuide>div>b{color:#15665f;flex:0 0 7em}
+.stGuide>div>p{color:#24435a}
+.streetBill footer .plPay{width:auto;margin:0;padding:.61em 1.62em}
+@media(max-width:985px){.promenade .plSide footer{gap:.51em .76em}.promenade .plBays span{display:none}.stErrand small{max-width:15em}.promenade .plMessage{max-width:45vw}}
+@media(max-width:780px),(max-height:518px){
+ .promenade #plazaHud{font-size:11px}
+ .promenade .plReceipt,.promenade .plStation{padding:.44em .79em;min-height:3.91em}
+ .promenade .plBays{gap:.36em;padding:.39em .61em}
+ .stErrand{padding:.54em .77em;gap:.58em;top:calc(var(--up) + 4.851em)}
+ .stErrand small{display:none}
+ .promenade .plMessage{max-width:48vw}
+ .promenade .plSide footer{padding:.51em .71em;gap:.46em .7em}
+ .promenade .plHelp{gap:.27em .54em;padding:.51em .73em}
+ .promenade .plHelp small{max-width:24em}
+ .duo.promenade .plHelp{bottom:calc(var(--up) + 5.15em)}
+ .promenade .plHelp small{border:0;padding-left:0}
+}
+@media(max-width:580px){.promenade .plBays{display:none}.stErrand{max-width:42vw}.promenade .plMessage{left:auto;right:var(--edge);transform:none;top:calc(var(--up) + 4.61em);font-size:.91em}.promenade .plHelp{bottom:calc(var(--up) + 5.46em)}}
+
+
+.stPair{display:flex;gap:.65em;width:100%}
+.stPair .charterHome,.streetPlay{display:flex;align-items:center;justify-content:center;font-weight:850;gap:.41em;width:auto;flex:1;padding:.76em .48em;white-space:nowrap;font-size:.963em}
+.streetPlay{border-radius:.71em;border:1px solid #a3ffdfbf;background:linear-gradient(113deg,#075c5b,#14706c);color:#ffefd0;box-shadow:0 .24em .48em #06182252}
+.streetPlay:hover{background:#198278;color:white}
+.streetPlay svg{width:1.08em;height:1.08em}
+@media(max-height:705px){.streetPlay,.stPair .charterHome{font-size:.89em;padding:.53em .38em}}
+@media(max-width:900px){.stPair .charterHome span{display:none}}
+
+
+@media(max-width:1170px){
+ .duo.promenade .plSide footer{font-size:clamp(10px,1vw,14px);padding:.57em .77em;gap:.5em .76em}
+ .duo.promenade .plHelp{bottom:calc(var(--up) + 5.44em);gap:.38em .45em}
+ .duo.promenade .plHelp small{width:100%;padding:0;border:0}
+}
+@media(max-aspect-ratio:1/1){
+ .promenade .plMessage{top:calc(var(--up) + 6.28em);max-width:45vw;left:auto;right:var(--edge);transform:none}
+ .duo.promenade .plHelp{max-width:97%;padding:.57em .65em}
+ .promenade .plHelp{max-width:94%;bottom:calc(var(--up) + 5.364em)}
+ .stErrand small{max-width:24vw}
+ .promenade .plBays span{display:none}
+}
+

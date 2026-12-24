@@ -1,0 +1,73 @@
+/* 同车出发 */
+.hero .cta{gap:clamp(6px,1.15vh,16px);margin-top:clamp(16px,3.25vh,42px)}
+.quickLaunch{display:grid;grid-template-columns:1.28fr 1fr;gap:.58em}
+.quickLaunch button{border-radius:.65em;min-height:3.06em;padding:.53em .55em;font-weight:900;font-size:1.04em;gap:.54em;white-space:nowrap}
+.firstTicket{color:#0b2731;background:linear-gradient(110deg,#61e4c1,#84efd8);box-shadow:inset 0 -3px #267765,0 3px 18px #092b3944}
+.firstTicket svg:last-child{width:1.07em}
+.joinTicket{background:#122f44eb;color:#b9ffeb;border:1px solid #88e9cf88}
+#quickBook,#schoolSlip,#roomGlass{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:#050e20ad;backdrop-filter:blur(5px);pointer-events:auto}
+#quickBook section,.schoolTicket,.roomPanel{border:1px solid #9dc3de4a;box-shadow:0 26px 70px #0207159e,0 4px #030f23;position:relative;background:linear-gradient(150deg,#182e45,#0d1d33 65%);border-radius:1.36em;max-height:94vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#456079 transparent;color:#fff8e6;font-size:clamp(13px,min(1.2vw,2.06vh),19px);width:min(96vw,54em);padding:1.63em 1.82em}
+#quickBook header,.postmark,#quickBook footer{display:flex;align-items:center;justify-content:space-between;gap:.7em}
+#quickBook header{margin-bottom:1.1em;border-bottom:1px solid var(--line);padding-bottom:.78em}
+#quickBook h2,.schoolTicket h2,.roomPanel h2{font-size:1.7em;letter-spacing:.06em;margin:.08em 0 0}
+#quickBook h4{font-size:1em;color:var(--sun);margin:1em 0 .51em;letter-spacing:.04em}
+#quickBook small,.schoolTicket small{display:block;font-size:.85em;color:#b0c9d7;line-height:1.5}
+#quickBook header small{color:var(--mint)}
+#quickBook button,.schoolTicket button,.roomPanel button{border:1px solid #b4d2ea30;background:#203a52;border-radius:.65em;flex-direction:column;gap:.12em;min-height:2.65em;padding:.57em .79em;line-height:1.42}
+#quickBook button:hover,.roomPanel button:hover,.schoolTicket button:hover{border-color:var(--mint);box-shadow:0 3px 13px #05152c4d}
+.quickSeats,.quickGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em}
+.quickSeats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:.67em}
+#quickBook .quickSeats button{background:#0c1b2d;flex-direction:row;gap:.46em}
+#quickBook .here{color:var(--mint);border:1px solid #73f0c3}
+#quickBook .fun button{background:#28334e;font-size:.94em}
+#quickBook .quickGold,.schoolTicket .go,.roomPanel .go{background:linear-gradient(120deg,#ffc24d,#ffdc82);color:#102233;font-weight:900;border-color:#fac254}
+#quickBook .quickGold small{color:#49371a}
+#quickBook footer{border-top:1px solid var(--line);padding-top:1.1em;margin-top:1.16em;justify-content:stretch}
+#quickBook footer button{flex:1;align-self:stretch;padding:.64em .2em;background:#132840}
+#quickBook footer button:first-child{flex:1.8;color:var(--mint)}
+#openHand{display:block;position:absolute;top:57%;left:50%;transform:translateX(-50%);font-size:.86em;font-weight:850;color:#9bf8e8;background:#071526d6;box-shadow:0 2px 11px #06213744;border-radius:2em;padding:.31em .9em;border:1px solid #93f0ce52;white-space:nowrap;pointer-events:none}
+.duo #openHand{left:75%}
+#controls>span{margin-inline:.47em;white-space:nowrap}
+.school #play>*:not(#scope):not(#dashboard):not(#flash):not(#plazaHud):not(#openHand),.school .plMessage,.school .plStation,.school .plBays,.school .plReceipt,.school .plSide footer,.school .plHelp{display:none!important}
+.school #dashboard{left:2.2vw;bottom:3.6vh}
+.school.yard #play #dashboard{display:none!important}
+#schoolCard,#schoolArrow{position:fixed;z-index:32;pointer-events:none}
+#schoolCard{top:3.4vh;left:2.25vw;max-width:94vw;color:#fff9e3;background:linear-gradient(126deg,#0b182cf7,#11283fe8);box-shadow:0 9px 30px #0207105c;border:1px solid #afd7ff3b;border-left:.33em solid #ffbf47;border-radius:1em;font-size:clamp(13px,min(1.16vw,2.24vh),24px);padding:1.05em 1.28em;min-width:21em}
+#schoolCard header{font-weight:850;font-size:.86em;letter-spacing:.06em;color:#ffcf65;display:flex;align-items:center;gap:.55em}
+#schoolCard header i{font-style:normal;color:var(--mint);font-variant-numeric:tabular-nums}
+#schoolCard header span{margin-left:auto;color:#b4c6d5;font-weight:500;font-size:.94em}
+#schoolCard b,#schoolCard strong,#schoolCard small{display:block}
+#schoolCard b{font-size:1.47em;margin:.33em 0 .17em;letter-spacing:.02em}
+#schoolCard strong{width:max-content;max-width:100%;font-size:1.11em;border-radius:.39em;padding:.22em .63em;background:#ffcd64;color:#162239;margin:.4em 0 .54em}
+#schoolCard small{font-size:.9em;color:#c5dae3;max-width:23em;line-height:1.62}
+#schoolCard>div{display:flex;gap:.27em;margin-top:1.04em}
+#schoolCard div i{height:4px;border-radius:1em;flex:1;background:#badcf229}
+#schoolCard div i.lit{background:#72e5c4}
+#schoolArrow{margin-top:-.45em;transform:translate(-50%,-100%);padding:.38em .86em;background:var(--sun);color:#071a2c;border-radius:.63em;font-weight:900;font-size:1em;box-shadow:0 4px 13px #02071170;white-space:nowrap}
+.schoolTicket{width:min(92vw,31em);padding:2em 2em 1.06em;text-align:left}
+.postmark{font-weight:800;color:#6bf0c9;justify-content:flex-start;margin-bottom:1.3em}
+.postmark i{color:#ffd578;font-style:normal;font-weight:900;letter-spacing:.15em;padding:.25em .58em;border:.14em solid currentColor;border-radius:.36em;transform:rotate(-6deg);margin-left:auto}
+.schoolTicket p,.roomPanel p{color:#c7d8e1;font-size:.98em;line-height:1.7;margin:.58em 0 1.21em}
+.schoolOrder{border:1px solid var(--line);border-radius:.78em;background:#071a2ba8;display:flex;align-items:center;gap:.96em;padding:.68em 1.15em}
+.schoolOrder>:first-child{width:4em;height:4em;display:grid;place-items:center}
+.schoolOrder b,.schoolOrder strong{font-size:1.25em;color:var(--mint)}
+.schoolOrder strong{margin-left:auto}
+.schoolCost,.schoolActions{display:flex;align-items:center;gap:.8em;justify-content:space-between;margin-top:1em}
+.schoolCost{padding:0 0 1.35em;border-bottom:1px dashed #c2e3ff54;color:#bcd3dd}
+.schoolCost b{color:var(--sun)}
+.schoolActions button{flex:1}
+.schoolActions .go{flex:1.8;min-height:3.28em;flex-direction:row;gap:1em}
+.schoolTicket .schoolClose{border:0;background:none;color:#b8d2df;font-size:.95em;width:100%;margin-top:.34em}
+.schoolTicket .schoolReset{width:100%;margin:.5em 0 0}
+@media(max-height:650px){.hero .cta{gap:5px;margin-top:.93em}.quickLaunch button{min-height:2.68em}.hero{font-size:min(14px,2.41vh)}.hero .ticket{min-height:4.6em}.schoolTicket{padding:1.25em 1.65em .72em}}
+@media(max-width:680px){.quickLaunch button{font-size:.9em}.quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#quickBook section{padding:1em}.quickSeats small{display:none!important}#schoolCard{font-size:12px}.school .plSide{pointer-events:none}}
+
+.quickNav{display:flex;gap:.45em;margin-bottom:.9em}
+#quickBook .quickNav button{flex:1;min-height:2.41em;padding:.38em .4em}
+#quickBook .quickTip{font-size:.92em;line-height:1.6;color:#b4c9d9;margin-top:1em}
+#quickBook .quickGrid.fun button{min-height:3.65em}
+.help .advancedKeys{grid-column:1/-1}
+.advancedKeys summary{font-size:1em;list-style:inside;color:var(--mint);cursor:pointer;background:#071b2c;border-radius:.5em;padding:.64em .8em}
+.advancedKeys>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:.67em;margin-top:.65em}
+.plBill .openBook{background:#28536a;color:#9ff4d4;font-weight:900;font-size:1em;border-radius:.52em;margin-left:auto;border:1px solid #88e9d060;padding:.54em 1.12em}
+@media(max-height:630px){#quickBook header{margin-bottom:.62em}#quickBook section{padding:1em 1.22em}#quickBook footer{padding-top:.7em;margin-top:.75em}}

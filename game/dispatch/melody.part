@@ -1,0 +1,10 @@
+case 'citrus':
+        tone(404,218,.116,.078,0,'triangle');tone(252,82,.103,.052,.117,'sine');noise(720,.08,.041);break;
+      case 'air0': case 'air1': case 'air2': case 'air3':
+      case 'air4': case 'air5': case 'air6': case 'air7': {
+        const n=Number(name.at(-1)),f=[392,493.88,587.33,739.99,659.25,493.88,440,587.33][n];
+        tone(f*.983,f,n%3?.16:.23,.057,.017,'triangle');
+        if(n%2===0)tone(n===4?146.83:196,n===4?146.83:196,.19,.052,0,'sine');
+        if(n%2!==0)noise(2200,.052,.024,.028);
+        break
+      }

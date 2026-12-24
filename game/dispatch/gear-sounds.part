@@ -1,0 +1,7 @@
+case 'shutter':noise(3750,.05,.31);noise(930,.086,.30,.019);tone(541,190,.056,.075,0,'triangle');noise(2670,.072,.36,.085);tone(172,92,.084,.07,.091,'triangle');tone(211,296,.31,.022,.153,'sawtooth',.14);noise(850,.28,.083,.143);break;
+      case 'windup':tone(181,395,.33,.041,0,'triangle');noise(1564,.115,.054);break;
+      case 'springKick':tone(226,612,.12,.082,0,'triangle');noise(1561,.159,.12);tone(584,137,.22,.06,.127);break;
+      case 'springPop':tone(208,68,.16,.18);noise(691,.115,.16);break;
+      case 'slingKit':tone(366,174,.26,.046);noise(733,.217,.1);break;
+      case 'cushion':noise(244,.135,.14);tone(320,64,.16,.22,0,'triangle');break;
+      case 'parcelWrap':noise(2238,.13,.1);noise(1477,.163,.127,.142);tone(604,880,.093,.058,.31);break;

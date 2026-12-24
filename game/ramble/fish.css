@@ -1,0 +1,30 @@
+#play #fishTicket{
+ --ink:#8df3e4;--catch:0%;
+ box-sizing:border-box;position:absolute;left:50%;top:calc(var(--top) + 5.9em);
+ display:flex;gap:.62em;align-items:center;overflow:hidden;
+ transform:translateX(-50%);pointer-events:none;width:max-content;max-width:42vw;
+ padding:.34em .83em .39em;border:1px solid #5dded478;border-radius:1.55em;
+ background:#072838ed;color:#fff4d5;box-shadow:0 2px 0 #001a2a73;text-shadow:none;
+ font-size:clamp(11px,.9vw,16px);font-weight:650;line-height:1.35;white-space:nowrap
+}
+#play #fishTicket b{color:var(--ink)}
+#play #fishTicket>span:last-child{overflow:hidden;text-overflow:ellipsis}
+#play #fishTicket[data-tone="jump"]{--ink:#ffd271;background:#462918ee;border-color:#ffb93c99}
+#play #fishTicket[data-tone="pull"]{--ink:#a0ffe7;border-color:#64eedbba}
+#play #fishTicket:after{position:absolute;bottom:0;left:0;width:var(--catch);height:3px;background:var(--ink);content:""}
+#play #fishTicket .fishMini{position:relative;width:1.11em;height:.7em;flex:none;border-radius:55%;background:var(--ink);margin-right:.32em}
+#play #fishTicket .fishMini:before{content:"";position:absolute;right:-.29em;top:-.03em;border:solid transparent;border-width:.386em .26em;border-right:.46em solid var(--ink)}
+#play #fishTicket .fishMini:after{content:"";position:absolute;left:18%;top:29%;width:.2em;height:.2em;background:#0e3544;border-radius:50%}
+#play #fishTicket[hidden],body.yard #play #fishTicket,body.routeOpen #play #fishTicket{display:none}
+#play:has(#fishTicket[data-aim="1"]:not([hidden])) #focus{visibility:hidden}
+#play:has(#fishTicket[data-aim="1"]:not([hidden])) #scope{border-color:#74ffe7;box-shadow:0 0 .35em #0a545e,0 0 0 .15em #06424d85}
+/* 两人时把鱼票放在乘员窗下沿，给司机、路书和右上角分拣单让开。 */
+body.duo #play #fishTicket{left:73%;top:auto;bottom:13.5%;max-width:40vw}
+@media(max-width:900px),(max-height:670px){
+ body:not(.duo) #play #fishTicket{top:auto;bottom:16%;max-width:51vw;font-size:11px}
+ body.duo #play #fishTicket{bottom:14.6%;gap:.42em;font-size:11px;padding:.33em .58em}
+}
+@media(max-width:640px){
+ body.duo #play #fishTicket{max-width:47vw;left:75%;font-size:10px}
+ body.duo #play #fishTicket .fishMini{display:none}
+}

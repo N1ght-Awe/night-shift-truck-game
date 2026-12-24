@@ -1,0 +1,109 @@
+/* 本机车队与跨网连接。 */
+
+#postCover .posterBottom .partyBtn{display:flex;align-items:center;gap:.72em;border-radius:.39em;background:#192743de;box-shadow:0 .16em #0c142a;border:1px solid #f7d79573;padding:.42em .84em}
+#postCover .partyBtn span,#postCover .partyBtn small{display:flex;align-items:center;gap:.42em;white-space:nowrap}
+#postCover .partyBtn small{font-size:.91em;color:#ffd475}
+#postCover .posterBottom .partyBtn:hover{background:#354e73}
+#play #crew .seat .pilotBadge{position:absolute;display:grid;place-items:center;font-style:normal;right:-.14em;top:-.18em;background:#ffca45;border-radius:100%;width:1.41em;height:1.41em;box-shadow:0 0 0 .08em #14243c;color:#14243c}
+#play #crew .pilotBadge svg{width:1.07em;height:1.07em}
+#modal .crewPlan{width:min(52em,94vw);padding-bottom:1.26em;background:linear-gradient(111deg,#fff5d6,#ffe8b7)}
+.crewPlan header .postWing{width:5.5em;height:3.5em;color:#ffc352;rotate:-10deg}
+.crewPlan .partyTop,.crewPlan .partyTop>div,.crewPlan footer,.crewPlan .partyTips b{display:flex;gap:.8em;align-items:center}
+.crewPlan footer,.crewPlan .partyTop{justify-content:space-between}
+.crewPlan .countKeys{display:flex;gap:.23em;padding:.2em;background:#e2bf85;border-radius:.48em}
+.crewPlan .partyTop>.countKeys{gap:.15em}
+.crewPlan .countKeys button,.crewPlan article button,.crewPlan footer button{border:0;border-radius:.38em;font:inherit;padding:.42em .88em;color:#343044;background:transparent;box-shadow:none}
+.crewPlan .countKeys button[aria-pressed=true]{background:#1e3f59;box-shadow:0 .12em #16243d;color:#fff4cf}
+.crewPlan .countKeys button:hover{background:#29596d;color:white;filter:none}
+.crewPlan .mates{display:grid;grid-template-columns:repeat(5,1fr);gap:.73em;margin:1.6em 0}
+.crewPlan article{display:flex;flex-direction:column;gap:.24em;border-radius:.6em;background:#fff4d5;border:.13em dashed #ba915d;position:relative;padding:.47em;isolation:isolate}
+.crewPlan article.riding{background:#223a5b;border:.13em solid #171e37;color:#fff0cd;box-shadow:0 .28em #0c172b;translate:0 -.21em}
+.crewPlan article.first{background:#214a57}
+.crewPlan article button[data-party="pick"]{display:flex;align-items:center;flex-direction:column;padding:.37em .1em .54em;gap:.33em;color:inherit;width:100%}
+.crewPlan article button i{display:grid;place-items:center;position:absolute;top:.45em;left:.45em;width:1.48em;height:1.48em;line-height:1;color:#745139;background:#e9c689;font-weight:950;font-style:normal;border-radius:.36em}
+.crewPlan article.riding i{background:var(--actor);color:#18273f}
+.crewPlan article svg.face{width:4.65em;height:4.65em;margin:.78em 0 .36em;filter:drop-shadow(0 .17em .02em #14152641)}
+.crewPlan article:not(.riding) svg.face{opacity:.77;filter:grayscale(.42)}
+.crewPlan article:hover svg.face{scale:1.08;translate:0 -.14em}
+.crewPlan article strong{font-size:1.21em;font-weight:950}
+.crewPlan article small{color:#816341;font-size:.8em}
+.crewPlan article.riding small{color:#b9e5e6}
+.crewPlan article .wheelTag{display:flex;gap:.34em;align-items:center;justify-content:center;white-space:nowrap;padding:.51em .06em;background:#e8d1a3;color:#533e36;font-size:.86em}
+.crewPlan .wheelTag:hover,.crewPlan .wheelTag:disabled{background:#ffc34c;color:#1b2948;filter:none;opacity:1}
+.crewPlan .partyTips{border-top:.126em dashed #b0804d90;border-bottom:.126em dashed #b0804d90;padding:.85em .42em;color:#62422d}
+.crewPlan .partyTips b{font-size:1.09em;color:#105c59}
+.crewPlan .partyTips p{margin:.22em 0 0;font-size:.88em;line-height:1.56}
+.crewPlan footer{margin-top:1.18em;text-align:left}
+.crewPlan footer button[data-party="save"]{background:#b9412b;color:#ffedbf;padding:.71em 1.77em;font-size:1.13em;box-shadow:0 .22em #722720}
+#roomGlass .roomPanel .roomSeat i svg.face{width:2.28em;height:2.28em}
+#roomGlass .roomPanel .roomSeat:not(.empty) i{background:none}
+#roomGlass .roomPanel .roomSeat{min-height:7.72em}
+#roomGlass .roomPanel .wireRoute{padding:.93em 1.19em;margin:.72em 0 1.05em;background:#fff0ca;color:#182741;border-radius:.53em;position:relative;box-shadow:0 .23em 0 #d39b56}
+#roomGlass .wireRoute header,#roomGlass .wireRoute>div,#roomGlass .wireLocal h3,#roomGlass .wireLobby{display:flex;align-items:center;gap:.7em}
+#roomGlass .wireRoute header b{font-size:1.28em;color:#183250}
+#roomGlass .wireRoute header i{padding:.12em .51em;font-style:normal;border-radius:.34em;font-size:.78em;rotate:-3deg;background:#c5452d;color:white}
+#roomGlass .roomPanel .wireRoute p{color:#56412e;font-size:.93em;margin:.24em 0 .77em}
+#roomGlass .roomPanel .wireRoute button{flex:1;justify-content:center;padding:.62em 1em;box-shadow:0 .17em 0 #8e5429}
+#roomGlass .roomPanel .wireRoute .join{background:#175868;color:#fff6d1}
+#roomGlass .wireLocal h3{margin:0;color:#ffe5a6;font-size:1.12em}
+#roomGlass .wireLocal h3 small{color:#c2d4e3;font-size:.79em}
+#roomGlass .wireLocal .lanSplit{margin:.46em 0 .95em}
+#roomGlass .wireLocal .lanSplit>div{padding:.76em;gap:.42em}
+#roomGlass .roomPanel .wireLocal label{font-size:.83em}
+#roomGlass .wireFine,#roomGlass .wirePrivacy,#roomGlass .relayOptions small,#roomGlass .wireAddrTip{font-weight:630;color:#ced7e5;font-size:.81em;line-height:1.65}
+#roomGlass .wireSteps{display:flex;flex-wrap:wrap;align-items:center;gap:.43em;margin:1.12em 0}
+#roomGlass .wireSteps b{flex:1;text-align:center;padding:.58em .44em;background:#223f63;clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,6% 50%);font-size:.89em}
+#roomGlass .wireSteps b.hot{background:#ffca52;color:#142744}
+#roomGlass .wirePanel textarea{box-sizing:border-box;display:block;width:100%;min-height:5.4em;max-height:8em;resize:vertical;font:600 .92em/1.4 Consolas,"Microsoft Yahei UI";overflow-wrap:anywhere;padding:.59em .83em;background:#0c1a33;border:.12em solid #5e7991;border-radius:.42em;color:#fcf1d8;user-select:text;pointer-events:auto;outline-offset:.16em;margin-top:.42em}
+#roomGlass .wirePanel label{display:block;color:#ffdfa1;font-weight:860}
+#roomGlass .wirePanel textarea:focus{outline:.13em solid #76d7cd}
+#roomGlass .wirePanel .wireCopy{display:flex;gap:.72em;margin:.29em 0 1.26em;align-items:stretch}
+#roomGlass .wirePanel .wireCopy textarea{color:#a2eadd;margin:0}
+#roomGlass .wirePanel .wireCopy button{white-space:nowrap}
+#roomGlass .relayOptions{background:#102241;border-radius:.42em;padding:.81em 1em;margin:.98em 0;font-size:.93em}
+#roomGlass .relayOptions summary{color:#86e3d2;cursor:pointer}
+#roomGlass .relayOptions input{width:100%;display:block;margin:.36em 0 .65em;box-sizing:border-box}
+#roomGlass .relayOptions>div{display:grid;grid-template-columns:1fr 1fr;gap:.68em}
+#roomGlass .wirePanel #wireState,#roomGlass .roomMessage{font-size:.95em;padding:.49em .72em;border-radius:.33em;background:#562f3a;color:#ffe6ae;line-height:1.52;margin:.78em 0 0}
+#roomGlass .wireLobby{color:#9ff0d9;font-weight:850}
+#roomGlass .wireLobby button{margin-left:auto}
+#roomGlass .wirePanel .wireHint{font-size:.87em;color:#ffdf9a}
+#roomGlass .roomPanel:has(.roomMessage:not([hidden])){scrollbar-width:thin}
+#roomGlass textarea::placeholder{color:#9dafce}
+#roomGlass .roomPanel .joinCode{margin-bottom:.42em}
+@media(max-aspect-ratio:5/4){
+  #postCover .posterBottom p{display:none}
+  .crewPlan .partyTop{flex-wrap:wrap}
+  .crewPlan article .wheelTag svg{display:none}
+  .crewPlan .mates{gap:.42em}
+}
+
+/* 里程牌与随车状态，贴着原有时速表和路线图布置。 */
+.mileagePicks{display:flex;gap:.48em;align-items:center;margin:.9em 0}
+.mileagePicks small,.mileagePicks b{margin-right:auto}
+#roomGlass .mileagePicks button,:is(.crewPlan,.supperStart) .mileagePicks button{min-height:0;display:block;flex:0 1 auto;padding:.55em .87em;font-size:.9em;background:#192d48;color:#bdcfe4;border:1px solid #ffffff2e;font-weight:850;box-shadow:none;border-radius:.4em;white-space:nowrap}
+:is(.crewPlan,.supperStart) .mileagePicks button{background:#e7d5ad;color:#2b3b54}
+#roomGlass .mileagePicks button[aria-pressed=true],:is(.crewPlan,.supperStart) .mileagePicks button[aria-pressed=true]{background:#ffcc5b;color:#1a2544;box-shadow:inset 0 -.17em #c8862e}
+#roomGlass .mileagePicks button:disabled{opacity:1;cursor:default}
+#roomGlass .mileagePicks button:enabled:hover,:is(.crewPlan,.supperStart) .mileagePicks button:hover{outline:.15em solid #18a093;outline-offset:1px}
+#tripStrip{position:fixed;z-index:21;pointer-events:none;font-size:clamp(11px,1.65vh,20px);left:1.84vw;top:13.7vh;color:#ffeed0;font-weight:800;display:flex;align-items:flex-start;flex-direction:column;gap:.52em;filter:drop-shadow(0 .14em .38em #08152c33)}
+#tripStrip[hidden],.home #tripStrip,.routeOpen #tripStrip,.checking #tripStrip,body:has(.quickHand:not([hidden])) #tripStrip,body:has(#roomGlass:not([hidden])) #tripStrip{display:none}
+#tripStrip .axleStatus{display:flex;gap:.66em;align-items:center;font-size:.9em;line-height:1.4;padding:.38em .78em;border-radius:.44em;background:#0c192edb;border:1px solid #96acd54d}
+#tripStrip .axleStatus i,#tripStrip .axleStatus em{color:#d3e0ec;font-style:normal;font-size:.94em}
+.tripNudge{--ink:#ffcb65;display:flex;align-items:center;gap:.67em;background:#112039eb;padding:.63em .91em .66em .69em;max-width:24em;line-height:1.46;border-radius:.52em;border:1px solid #fff2}
+.tripNudge>i{color:#162642;background:var(--ink);padding:.1em .32em;font-size:1.07em;font-style:normal;rotate:-5deg;border-radius:.28em;flex:none}
+.tripNudge b{color:var(--ink)}
+.tripNudge small{display:block;font-size:.91em;color:#fffcf0}
+body.duo #tripStrip{max-width:43vw}
+@media(max-aspect-ratio:5/4){.mileagePicks{flex-wrap:wrap}#tripStrip{top:13.8vh;left:1.2em;font-size:clamp(10px,1.48vw,15px)}.mileagePicks button{white-space:normal!important}:is(.crewPlan,.supperStart) .mileagePicks button{font-size:.81em;padding:.42em}}
+
+/* 车况图和路线预告使用四轮磨损和前方路段真实坐标。 */
+#roomGlass .onboardChart,#quickBook .onboardChart{display:flex;align-items:center;justify-content:space-between;gap:.81em;background:#10233f;box-shadow:inset 0 0 0 1px #fce5a638;border-radius:.47em;padding:.4em .87em;margin:.55em 0 .78em}
+.onboardChart .tirePlot{flex:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.41em .7em}
+.onboardChart .tirePlot em{font-size:.83em;font-style:normal;font-weight:800}
+.onboardChart>svg{width:21%;height:3.72em}
+.onboardChart .roadDiagrams{flex:1;display:flex;align-items:center;justify-content:space-around;gap:.29em}
+#quickBook .onboardChart .logStop,#roomGlass .onboardChart .logStop{background:none;margin:0;padding:.11em 0;width:auto;font-size:.93em;max-height:none;border:none;box-shadow:none;text-align:center;font-weight:800}
+.onboardChart .logStop small{display:block;color:#f5e2be;font-weight:700;padding-top:.24em}
+@media(max-aspect-ratio:5/4){.onboardChart>svg{display:none}.onboardChart{font-size:.88em}}
+

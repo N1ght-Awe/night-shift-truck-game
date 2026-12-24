@@ -1,0 +1,129 @@
+/* 车队共用的道具箱 */
+/* 店里能买能试，车内的 Tab 箱只显示已购的可用状态。 */
+body.home .homeSupply{position:absolute;right:3.3vw;bottom:11%;gap:.78em;padding:.86em 1.04em;color:#ffeec9;border-radius:.8em;background:linear-gradient(105deg,#1c5b5bf2,#163346f9);box-shadow:0 .23em 0 #071b2c8c,0 .76em 1.5em #0712294f;border:1px solid #c1f3d468;line-height:1.3;font-size:1.04rem;font-weight:900}
+.homeSupply svg{color:#ffc55a}.homeSupply small{font-size:.84em;color:#95e4cf;font-weight:700;margin-left:-.4em}
+.charterHome{border-radius:.64em}.hero .charterHome span{letter-spacing:.024em}
+body.market .card.depotBoard:not(.picks){width:37em;font-size:min(1.04rem,1.91vh,1.33vw);padding-left:1.57em;padding-right:1.57em}
+.depotBoard h2{display:flex;align-items:baseline;justify-content:space-between}
+.depotBoard h2 small{font-size:.46em;letter-spacing:.08em;color:#946939}
+.depotBoard .stock{display:grid;gap:.38em;margin:.72em 0 .4em}
+.reserve{display:flex;align-items:center;gap:.86em;border:1px solid #be885f42;background:#fffaf0a3;padding:.42em .68em;border-radius:.78em}
+.reserve div{flex:1;min-width:0}
+.reserve b{color:#173b4a;font-size:1.04em}.reserve strong{margin-left:.64em;font-size:.75em;color:#176b5a;background:#d9ebd6;padding:.17em .53em;border-radius:.42em;vertical-align:.12em}
+.reserve p{font-size:.875em;color:#715538;margin:.28em 0 0;line-height:1.5}
+.reserve .tryPiece{flex:none;width:4.58em;height:4.66em;position:relative;padding:0 0 .87em}
+.reserve .tryPiece img{height:4em;width:4em;transition:transform .2s}
+.reserve .tryPiece:hover{filter:none}.reserve .tryPiece:hover img{transform:rotate(-5deg) scale(1.12)}
+.reserve .tryPiece span{position:absolute;bottom:-.06em;white-space:nowrap;color:#87572c;font-size:.733em;padding:.16em .51em;background:#f4e0b2;border-radius:.28em;letter-spacing:.04em;font-weight:850}
+.depotBoard .install,.depotBoard .bought{display:flex;align-items:center;justify-content:center;gap:.33em;min-width:6.7em;min-height:2.72em;background:#16535a;color:#fff5dd;border:0;border-radius:.54em;font-weight:800;font-size:.9em;box-shadow:0 .18em #0e3440}
+.depotBoard .bought{background:#c8e9d4;color:#196251;box-shadow:none}
+.depotBoard .arms{display:flex;align-items:center;gap:.57em;font-weight:850;border-bottom:1px dashed #bd9467;padding:.45em .7em .82em}
+.depotBoard .arms small{font-size:.9em;color:#715538;font-weight:600}
+.depotBoard .arms button,.depotBoard .arms b{margin-left:auto}
+.depotFunds{margin-top:.75em}.depotFunds b{color:#156558}
+#depot{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(41em,91vw);color:#fff3d8;border-radius:1.2em;padding:1.34em 1.42em .95em;font-size:min(2.3vh,1.43vw,20px);background:linear-gradient(150deg,#244859f9,#0a2030fa 65%);box-shadow:0 .38em #051425,0 1.5em 4em #07111e85;border:1px solid #aed5d366;z-index:5}
+.duo #depot{left:75%;width:46%;font-size:clamp(10px,1.16vw,17px)}
+#depot header,#depot .borrowKit,#depot footer{display:flex;align-items:center;gap:.76em}
+#depot header svg{height:1.76em;width:3.54em;color:#ffca73}
+#depot header b{letter-spacing:.13em;font-size:1.18em}
+#depot header span{margin-left:auto;font-size:.79em;padding:.36em .73em;border-radius:.38em;color:#c3f4e1;background:#1c5c54}
+.toolBins{margin:1.06em 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.66em}
+.toolBins article{position:relative;min-width:0;background:#fef2d6;border:2px solid #ffe8b9;border-radius:.78em;display:grid;justify-items:center;align-content:start;padding:.58em .35em .72em;text-align:center;color:#173645}
+.toolBins article.equipped{background:#e1ffeb;border-color:#62f5cd}
+.toolBins img{width:5.76em;height:5.76em;margin:.27em 0}
+.toolBins article.unowned{background:#0a1b2c73;border-color:#d1ebea24;color:#bfd6df}
+.toolBins .unowned img{filter:saturate(.32);opacity:.62}
+.toolBins b{font-size:.95em}.toolBins small{font-size:.72em;color:#875326;margin-top:.33em}
+.toolBins .unowned small{color:#ffc476}
+#depot .toolBins kbd{position:absolute;top:.26em;left:.26em;background:#0b3342;font-size:1em;color:#fff0c6;min-width:1.52em;padding:.22em .29em;text-align:center;border-color:#ffebbd66;z-index:1}
+#depot .borrowKit{display:flex;justify-content:space-between;background:#143748;border-radius:.72em;padding:.82em .8em;gap:.4em;font-size:.92em}
+#depot .borrowKit b{font-size:.9em;color:#9cbdc6}
+#depot .borrowKit span{white-space:nowrap}
+#depot .borrowKit kbd{margin-right:.42em}
+#depot .borrowKit .actual{color:#75efd0}
+#depot footer{font-size:.76em;font-weight:750;margin-top:1.12em;color:#cfdfdf;justify-content:center}
+#play.depotOpen :is(#guide,#order,#map,#fingers,#focus,#scope,#feed,#controls,#action,#evidence,#ledger),body:not(.duo) #play.depotOpen :is(#prompt,#cabRadio){visibility:hidden}
+#play #order{box-shadow:0 .3em 0 #06121d60,0 1.12em 2.2em #030e2130}
+#play #account kbd{font-weight:bold}#play #crew{box-shadow:0 .28em 0 #08162470,0 .5em 1.15em #08142534}
+#play #crew .seat.on{background:linear-gradient(0deg,#295263,#132e40);box-shadow:inset 0 -.18em var(--seat)}
+#play #route,#play #account,#play #action{background:linear-gradient(119deg,#112d3cec,#081927ed);box-shadow:0 .25em #04192963,0 .7em 1.08em #04162932}
+#play #route .track i{background:linear-gradient(100deg,#5bdbbe,#ffcc65);position:relative}
+#play #route .track i:after{content:"";position:absolute;right:0;top:0;width:.4em;height:100%;background:#fff1ba;box-shadow:0 0 .35em #ffba37}
+#play #controls{background:#081a2cdb;border:1px solid #bacbd52e;box-shadow:0 3px 0 #05142045}
+@media(max-aspect-ratio:6/5){
+ body.home .homeSupply{right:4%;top:calc(3% + 3.8em);bottom:auto;padding:.75em 1em;font-size:clamp(10px,1.9vw,15px)}
+ body.market .card.depotBoard:not(.picks){font-size:min(2.3vw,1.87vh);width:min(40em,92vw)}
+}
+@media(max-width:970px){
+ .duo #depot .toolBins{grid-template-columns:1fr 1fr;gap:.34em}.duo #depot img{width:4.5em;height:4em}.duo #depot .borrowKit{flex-wrap:wrap}
+ #depot{font-size:clamp(11px,1.61vw,14px)}#depot .borrowKit b{display:none}
+}
+@media(max-width:590px){
+ #depot .toolBins{grid-template-columns:1fr 1fr}.toolBins img{height:4.3em}
+ body.market .card.depotBoard:not(.picks){font-size:clamp(11px,2.69vw,16px)}
+ body.home .homeSupply small{display:none}
+}
+/* 左半屏留出看岔路牌的区域，路票、碰撞、口令分开安放。 */
+#play #crew .partnerStatus{position:absolute;top:calc(100% + .31em);white-space:nowrap;left:50%;transform:translateX(-50%);padding:.23em .55em;border-radius:.37em;font-size:.74em;font-style:normal;color:#bbefe1;background:#11313ff2;font-weight:800;box-shadow:0 .14em #081622c4}
+#play.hazard #crew .partnerStatus{display:none}
+#dashboard .onTruck{display:grid;grid-template-columns:repeat(var(--slots),1fr);gap:.13em;position:absolute;bottom:.68em;left:.87em;right:.87em;align-items:end}
+.onTruck i{height:1.18em;border-radius:.18em;display:flex;align-items:center;justify-content:center;background:#6398a037;color:#c8efdf}
+.onTruck svg{width:100%;height:100%;max-width:1.1em}
+.onTruck .secure,.onTruck .wrapped{background:#eeb94833;color:#ffe392}
+.onTruck .bruised{color:#ff975e}.onTruck .missing{background:linear-gradient(126deg,transparent 45%,#ff8461 48% 53%,transparent 56%),#fe52451a;color:#da7b708c}
+body.duo #play #cabRadio,body.duo #play.atFork #cabRadio{top:auto;bottom:max(10%,5em);left:calc(25% + 5.4em);max-width:calc(46vw - 11.65em);font-size:clamp(10.5px,1vw,18px);padding:.53em .83em .53em .58em;line-height:1.45}
+body.duo #play #cabRadio strong{font-size:.85em}
+body.duo #play #waybill{width:max-content;max-width:18vw;font-size:.91em;top:max(15.8%,calc(var(--top) + 6em))}
+body.duo #play.atFork #prompt,body.duo #play.atFork #dangerPanel{left:35%;max-width:26vw;top:max(15.8%,calc(var(--top) + 6em))}
+body.duo #play.atFork #dangerPanel{font-size:.92em}
+body.duo #play.atFork.hazard #prompt{top:max(28%,calc(var(--top) + 11.6em))}
+body.duo #play.hasLedger.hazard #prompt{top:33%}
+body.duo #play.hazard #dangerPanel{z-index:3}
+body.duo #play:not(.atFork).hazard #prompt{top:max(31%,calc(var(--top) + 10.4em))}
+body.duo #play #prompt:empty{display:none}
+body.duo #play #cabRadio:has(em:not(:empty)){justify-content:flex-start}
+@media(max-width:1050px){
+ body.duo #play #cabRadio{max-width:42%;left:25%;bottom:max(19%,8.3em)}
+ body.duo #play #cabRadio em{display:none}
+ body.duo #play.atFork #waybill{max-width:19vw;padding:.45em .67em;font-size:.83em}
+ body.duo #play.atFork.hazard #prompt{top:33%}
+}
+@media(max-height:600px){
+ body.market .card.depotBoard:not(.picks){font-size:min(1.99vh,1.31vw);max-height:94vh}
+ body.market .depotBoard .stock{gap:.25em}
+ body.market .depotBoard .reserve{padding:.24em .68em}
+ body.market .depotBoard .tiny{font-size:.79em}
+}
+@media(max-aspect-ratio:6/5) and (min-width:620px){
+ body.market .card.depotBoard:not(.picks){font-size:min(2.15vw,1.69vh);max-height:85vh}
+}
+.gearBill,.fruitSlip{font-size:.91em;color:#744c24}
+.settleStrip{border-radius:.65em;padding:.76em .3em;margin:.6em 0 .45em;display:grid;grid-template-columns:1fr 1.27fr 1fr 1.08fr;background:#183e49;color:#cfebe4;font-size:.84em;text-align:center;font-variant-numeric:tabular-nums;gap:.4em}
+.settleStrip span+span{border-left:1px dashed #dce5d74a}
+.settleStrip b{display:block;color:#fff0c5;font-size:1.19em}
+.settleStrip span:nth-child(2) b{color:#ffb18d}
+.settleStrip span:nth-child(3) b{color:#9af2d1}
+.result .sheet:has(.settleStrip){margin:.55em 0;padding:.76em .88em}
+.result .card:has(.settleStrip) .log{max-height:6.8em}
+.ncResult .settleStrip{background:#09202c;margin:1.06em 0 .15em}
+#play:not(.depotOpen).hasHardware #evidence{display:none!important}
+/* 同屏停车时，救人提示在卸货条右侧。输入优先级与回车提示一致。 */
+body.duo #play #dock:not([hidden]){top:max(15.8%,calc(var(--top) + 6.1em));width:min(17.4em,18.4vw);min-width:0;padding:.69em .84em}
+body.duo #play:has(#dock:not([hidden])) #prompt,
+body.duo #play:has(#dock:not([hidden])) #dangerPanel{left:35.1%;top:max(15.8%,calc(var(--top) + 6.1em));max-width:26vw}
+body.duo #play.hazard:has(#dock:not([hidden])) #prompt{top:32%}
+@media(max-width:1080px){body.duo #play #dock:not([hidden]){font-size:.92em}}
+@media(max-width:870px){body.duo #play #dock:not([hidden]){font-size:10px;padding:.55em .59em}}
+body:not(.duo) #play #dock:not([hidden]){max-width:23vw;min-width:min(15.2em,23vw)}
+body:not(.duo) #play:has(#dock:not([hidden])) #prompt{max-width:46%}
+@media(max-width:1030px){
+ body.duo #play #cabRadio,body.duo #play.atFork #cabRadio{left:calc(25% + 5.5em);max-width:calc(46vw - 12em);bottom:10%;font-size:10.5px}
+}
+@media(max-width:880px){
+ body.duo #play #cabRadio,body.duo #play.atFork #cabRadio{left:calc(25% + 6.8em);max-width:calc(46vw - 14.7em);bottom:10.6%}
+}
+.depotBoard .install.short{flex-direction:column;gap:.05em;padding-block:.22em;color:#67422c;background:#f1dcc2;box-shadow:0 .15em #cfb591}
+.depotBoard .install.short small{font-size:.8em;color:#9b442c;line-height:1.22}
+.depotBoard .reserve .install span,.depotBoard .arms .install span{white-space:nowrap}
+body.market .depotBoard .stock{margin-bottom:.24em}
+body.market .depotBoard .depotFunds{margin-top:.49em}

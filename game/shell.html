@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜路快递 · 山城夜班</title>
+<style>/*CSS*/</style></head><body>
+<canvas id="view"></canvas><div id="shade"></div>
+<div id="menu"></div>
+<div id="play" hidden>
+<div id="route" class="glass"></div>
+<div id="account" class="glass"></div>
+<div id="dashboard" class="glass"></div>
+<div id="crew"></div><div id="action" class="glass"></div>
+<div id="scope"><span></span></div><div id="fingers"></div><div id="focus"></div>
+<div id="prompt"></div><div id="order"></div><div id="feed"></div>
+<div id="controls"></div><div id="flash"></div>
+<div id="dock" hidden></div><div id="gearbox" hidden></div><div id="waybill" hidden></div><div id="dashStrip"></div><div id="backGuide" hidden>倒车影像　·　U 收起</div><div id="dangerPanel" hidden></div><div id="map"></div><div id="guide"></div>
+</div>
+<div id="modal" hidden></div>
+<div id="snack"></div><div id="error" hidden>游戏正在启动，请使用支持 WebGL 的新版 Edge 或 Chrome 打开。</div>
+<script>
+window.addEventListener('error',e=>{const el=document.getElementById('error'); el.hidden=false; el.textContent='画面载入失败，请用支持 WebGL 的 Edge 或 Chrome 打开。 '+e.message;});
+/*GAME*/
+</script></body></html>

@@ -1,0 +1,31 @@
+#ffBag{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;isolation:isolate}
+#ffBag [hidden]{display:none!important}
+#ffBag :is(.ffMain,.ffPilot){
+ position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:55%;
+ background:linear-gradient(107deg,#12273ef2,#143641ed);color:#fff0d2;
+ border:1px solid #92e3d67d;border-radius:.82em;box-shadow:0 .15em .65em #07152547;
+ padding:.49em .94em;text-align:center;font-size:clamp(11px,1vw,17px);line-height:1.49;font-weight:750
+}
+#ffBag strong{color:#ffd986}
+#ffBag :is(.ffMain,.ffPilot):has(strong){background:#592320ed;border-color:#ffb961}
+#ffBag kbd{display:inline-block;min-width:1.52em;padding:.06em .27em;border-radius:.34em;
+ background:#a1f8e5;color:#042737;font:900 1.03em/1.24 system-ui;vertical-align:baseline}
+#ffBag .ffGauge{display:inline-block;width:6.9em;height:.67em;background:#031623c9;
+ border-radius:.28em;overflow:hidden;border:1px solid #fff3bd65;vertical-align:middle}
+#ffBag .ffGauge i{display:block;height:100%;width:0;border-radius:.26em;
+ background:linear-gradient(90deg,#5bf3ee 0%,#88ffb0 52%,#ffc251 78%,#ff614b 89%);
+ background-size:6.9em 100%}
+#ffBag .ffFoam{position:absolute;inset:0;overflow:hidden}
+#ffBag .ffFoam i{
+ position:absolute;aspect-ratio:1;border-radius:52% 46% 52% 49%;transform:translate(-50%,-50%);
+ background:radial-gradient(ellipse at 30% 23%,#f9ffffeb 0 6%,#a7f1ff4a 9%,#47a9e00b 46%,#b8faffad 78%);
+ box-shadow:inset .02em -.12em .22em #b4f8ffba,0 .14em .32em #17427235;
+ border:1px solid #f1ffff84
+}
+body.duo #ffBag .ffFoam{left:50%}
+body.duo #ffBag .ffMain{left:75%;bottom:2.1%;max-width:47%}
+body.duo #ffBag .ffPilot{left:27%;bottom:12%;max-width:34%}
+#play:has(.ffMain:not([hidden])) #roadGags,
+#play:has(.ffPilot:not([hidden])) #gagLeft{visibility:hidden}
+@media(max-height:590px){body:not(.duo) #ffBag .ffMain{bottom:13%}}
+@media(max-width:920px){body.duo #ffBag .ffMain,body.duo #ffBag .ffPilot{max-width:46%;padding:.37em .62em}}

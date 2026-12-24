@@ -1,0 +1,26 @@
+.charterHome{display:flex;align-items:center;gap:.65em;width:100%;padding:.77em 1.05em;text-align:left;border:1px solid #ffcb7788;color:#fff1cc;background:linear-gradient(105deg,#293945f5,#132635f5);font-weight:800;box-shadow:0 .26em 0 #061522a6;font-size:1.01em}
+.charterHome:hover{background:#204957}
+.charterHome span{padding:.29em .57em;border-radius:.4em;color:#302e21;background:#ffc55b;font-size:.8em}
+.charterHome small{margin-left:auto;color:#a0e1ca;font-weight:650}
+.charterHome svg{height:1.1em;width:1.1em}
+.manifest .tabs{gap:1.34em;justify-content:space-between}
+.manifest .tabs .charterTab{color:#945712}
+.dispatchCard .parcelLabel{display:flex;align-items:center;gap:.7em;margin:.92em 0 .72em;padding:.78em .93em;border-radius:.85em;color:#ffedc8;background:radial-gradient(ellipse farthest-corner at 0 50%,#25636a,#1d3c4c)}
+.parcelLabel svg{width:3.35em;height:3em}.parcelLabel strong,.parcelLabel small{display:block}.parcelLabel small{margin-top:.31em;color:#bce4d8;font-size:.8em}.parcelLabel b{color:#ffc36a;margin-left:auto;font-size:.81em}
+.dispatchCard .ncPick{background:#f5daa9;font-weight:800;font-size:.95em;padding:.65em .4em}
+.dispatchCard .ncPick.selected{background:#12574f;color:#fff9de}
+.dispatchCard .ncPick:not(.selected):hover{background:#f0c88f}
+.dispatchPrices{padding:.86em .24em;border-bottom:1px dashed #b89c73;font-size:.94em}
+.dispatchPrices div{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:.38em}
+.dispatchPrices div b{color:#974124}
+.dispatchPrices small,.dcHls{display:block;font-size:.89em;line-height:1.5;color:#675236}
+.dispatchCount{margin:.78em 0;font-size:.9em}.dispatchCount b{color:#0e6d62}
+.dcSum{display:flex;align-items:center;justify-content:space-between;margin:1.1em 0 .25em;color:#a5d9d9;gap:.55em;font-size:.94em}.dcSum b{color:#fff5cb}
+.dcHls{color:#c9e5ea;font-size:.84em;margin-top:.7em}
+.dsReceipt #menu,.dsReceipt #menu:not(:empty){display:block;pointer-events:auto;background:linear-gradient(90deg,#06182a9e,transparent 80%)}
+.dsReceipt #play[hidden]{display:none}
+#play:not(.inspectMode) #evidence,#play:not(.inspectMode) #ledger{display:none!important}
+#play.inspectMode.atFork #ledger,#play.inspectMode.atFork #evidence{visibility:hidden}
+@media(max-height:705px){.charterHome{padding:.52em .7em;font-size:.89em}.dispatchCard .parcelLabel{padding:.47em .94em;margin:.63em 0}.dispatchPrices{padding:.62em .25em}}
+@media(max-height:577px){.dispatchCard{overflow-y:auto;max-height:91vh}.dispatchCard .parcelLabel{font-size:.89em}.dispatchPrices{padding:.54em .15em}.charterHome{padding:.4em .7em}}
+

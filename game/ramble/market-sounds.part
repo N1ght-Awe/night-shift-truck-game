@@ -1,0 +1,50 @@
+      // 摊前动作。延用驾驶室的总音量、静音开关和短音效节流。
+      case 'streetGong':
+      case 'streetEcho':{
+        const duoHit=name==='streetEcho',rootNote=duoHit?196:147;
+        const hit=(u,base,volume)=>{
+          noise(1275,.15,.115*volume,u,.64);tone(119,56,.267,.119*volume,u,'sine');
+          for(const [order,seconds,amp] of [[1,2.74,.086],[1.032,2.98,.055],[1.538,2.421,.061],[2.431,2.069,.044],[3.51,1.481,.036],[5.462,.919,.021],[8.25,.571,.013]]){
+             const hz=base*order;
+             tone(hz*1.018,hz*.993,seconds,amp*volume,u+.008,'sine',.029)
+          }
+        };
+        hit(0,rootNote,1);
+        if(duoHit){hit(.166,293.66,.46);jingle([392,493.88,587.33,783.99,987.77],.109,.72,.071)}
+        break
+      }
+      case 'tileStar':
+      case 'tileFish':
+      case 'tilePeach':{
+        const hz=name==='tileStar'?783.99:name==='tileFish'?523.25:659.25;
+        tone(hz*1.009,hz,.639,.112,0,'sine',.022);
+        tone(hz*2.006,hz*2,.346,.035,.001);tone(hz*4.11,hz*4.11,.127,.017,.003);
+        noise(797,.052,.027);break
+      }
+      case 'tileOops':
+        tone(329.63,221,.21,.071,.012,'triangle',.04);
+        tone(246.94,164.8,.302,.079,.153,'triangle',.047);break;
+      case 'lanternLift':
+        jingle([392,523.25,659.25,783.99,880,1046.5,1318.5],.158,.98,.083);
+        for(const v of [0,.343,.606,.86,1.168]){
+          noise(846+1400*v,.563,.024,v,.714);tone(1569+160*v,1700+160*v,.739,.014,v+.124)
+        }
+        break;
+      case 'palletWood':
+        noise(472,.185,.168);tone(191,61,.22,.142);tone(347,101,.176,.076,.033);
+        tone(845,793,.064,.025,.05,'triangle');break;
+      case 'palletGlass':
+        tone(1634,1556,.457,.079,0,'sine',.008);tone(2257,2217,.516,.037,.082);
+        noise(321,.139,.148);tone(168,92,.143,.106);break;
+      case 'marketMail':
+        noise(2750,.19,.13,0,.77);noise(1925,.226,.1,.146,.83);
+        jingle([659.25,987.77],.114,.495,.063);break;
+      case 'sparkCharge':
+        tone(115,312,.227,.064,0,'triangle');noise(2424,.137,.088);
+        jingle([587.33,880,1174.66],.095,.452,.051);break;
+      case 'bunHoop':
+        tone(420,140,.107,.146);tone(379,814,.224,.099,.106,'sine',.055);noise(1450,.146,.075,.048);break;
+      case 'melonBasket':
+        tone(258,91,.138,.104);noise(668,.108,.094);
+        tone(346,139,.128,.093,.085);tone(523,493,.27,.026,.111);break;
+

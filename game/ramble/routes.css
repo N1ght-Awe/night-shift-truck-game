@@ -1,0 +1,45 @@
+/* 司机看站距，乘员看委托。正式路线之外不显示。 */
+#play #routeWatch,#play #routeJobs{position:absolute;pointer-events:none;color:#ffefcf;text-shadow:0 1px 2px #12253836;line-height:1.4;font-size:clamp(11px,.986vw,16px);font-weight:650}
+#play #routeWatch{left:2vw;top:calc(var(--top) + 6.6em);display:flex;align-items:center;gap:.72em;border:1px solid #f1ecd52b;background:linear-gradient(104deg,#102949e8,#0a2435d6);border-radius:.8em;padding:.54em .85em;white-space:nowrap}
+#play #routeWatch i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;color:#133848;background:#80f3d1;font-weight:1000;font-style:normal}
+#play #routeWatch strong{font-size:1.07em}#play #routeWatch b{color:#ffcb62;margin-left:.4em}
+#play #routeWatch small{display:block;font-weight:650;font-size:.87em;letter-spacing:.014em;color:#d9edf3}
+#play #routeWatch kbd{font:inherit;border:1px solid #96b1b57a;padding:0 .28em;border-radius:.25em}
+#play #routeWatch.close{border-color:#ffce6399;background:#51341de8}
+#play #routeWatch.close i{background:#ffc656}
+#play #routeWatch.here{border-color:#81f2d1a3;background:#0e514df5}
+#play #routeWatch.here small{font-size:1em}
+#play #routeJobs{top:35%;left:2vw;display:grid;gap:.39em}
+#play #routeJobs>div{background:#092437e6;border-radius:.7em;padding:.5em .73em;line-height:1.51;border:1px solid #9cc4d43d}
+#play #routeJobs>div.urgent{background:#802e22ed;border-color:#ffc299}
+#play #routeJobs b{color:#ffe08a;margin-right:.24em}
+#play #routeJobs .windGate span{position:relative;display:block;width:100%;height:.52em;background:#47606e;border-radius:.37em;margin:.5em auto .29em}
+.windGate span i,.windGate span em{display:block;position:absolute;transform:translateX(-50%);width:30%;height:.62em;top:-.055em;background:#72dbad;border-radius:.4em}
+.windGate span em{width:.91em;height:.91em;top:-.23em;transform:translateX(-50%) rotate(45deg);background:#ffbf45;border:1px solid #ffe7aa;border-radius:.15em;box-shadow:0 0 4px #2b171db0}
+body.duo #play #routeWatch{top:calc(var(--top) + 6.9em);left:2vw}
+body.duo #play #routeJobs{left:51.55%;top:calc(var(--top) + 7.04em)}
+#play #routeJobs[hidden],#play #routeWatch[hidden]{display:none!important}
+body.duo #play:has(#waybill:not([hidden])) #routeJobs{top:40%}
+body.result .nextStops{display:grid;grid-template-columns:1fr 1fr;gap:.54em;align-items:stretch}
+body.result .nextStops button{width:100%;display:flex;align-items:center;justify-content:center;gap:.44em;padding:.98em .62em;font-size:1em;border-radius:.6em}
+.result .roadSlip{padding:.32em 0;border-top:1px dashed #75462c48;color:#0c5d56;font-size:.94em}
+.result .roadSlip small{font-size:.9em;color:#705532}
+@media(max-width:1040px){#play #routeWatch{font-size:10.7px;left:1.4vw;padding:.43em .6em}body.duo #play #routeWatch{left:1.45vw}#play #routeJobs{font-size:10.6px}body.duo #play #routeJobs{top:42%;left:51.2%}}
+@media(max-height:585px){body.duo #play #routeWatch,#play #routeWatch{top:calc(var(--top) + 6.26em);font-size:10px;padding:.37em .68em}#play #routeWatch i{display:none}#play #routeJobs{top:43%}}
+
+#play #routeJobs .sightCard{border-color:#e3bf77ab;color:#b3e7ea}
+#play #routeJobs .sightCard small{display:block;font-size:.91em;color:#fff3d6;margin-top:.17em}
+.mapCard .sightPreview{margin:0;display:grid;gap:.17em;padding:.63em .85em;font:inherit;text-align:left;border-radius:.76em;border:1px dashed #ba985d85;background:#25394a;color:#ffd888;justify-content:stretch}
+.sightPreview small{font-size:.83em;color:#d3dce1}
+.sightPreview b{display:flex;align-items:center;justify-content:space-between;gap:.45em;font-size:.92em}
+.mapCard button.sightPreview:hover{background:#354b58}
+.mapCard .itineraryBody:has(.sightPreview){gap:.53em}
+.mapCard .itineraryBody:has(.sightPreview) .itineraryStops button{padding:.71em .72em}
+
+/* 长线里程会超过三位，时间、站名和单位同排。 */
+#play #route:has(.row){width:max-content;min-width:17.3em;max-width:34vw}
+#play #route .row{white-space:nowrap;gap:.72em}
+#play #route .row b{display:flex;align-items:center;gap:.14em}
+@media(max-width:980px){#play #route:has(.row){padding:.68em .73em;min-width:16.3em;max-width:none}#play #route .row{gap:.6em}}
+@media(max-width:770px){#play #route .row{font-size:.83em}#play #route:has(.row){min-width:0}}
+

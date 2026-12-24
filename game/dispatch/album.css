@@ -1,0 +1,86 @@
+/* 一车人的快照。闪光与出片卡片都不跨进分屏司机的视野。 */
+.albumOpen{white-space:nowrap;gap:.55em}
+.albumOpen svg{width:1.48em;color:#ffc976}
+.help .eyebrow .albumOpen{flex:none;order:1;margin-left:auto!important}
+.help .eyebrow .albumOpen svg{width:1.48em}
+.albumOpen span{font:bold .92em/1.4 Consolas,monospace;background:#f8cd81;color:#473321;border-radius:.33em;min-width:1.42em;text-align:center}
+#ridePrint{position:fixed;inset:0;pointer-events:none;overflow:hidden;font-size:clamp(11px,min(1.15vw,1.98vh),17px);z-index:26}
+.duo #ridePrint{left:50%}
+body:has(#modal:not([hidden])) #ridePrint{visibility:hidden}
+#ridePrint>i{position:absolute;inset:0;background:#fff8e6;animation:rideBlink .22s ease-out both}
+#ridePrint>div{position:absolute;right:4%;top:32%;padding:.63em .63em .65em;width:min(14.75em,21vw);background:#fff4d9;color:#152d37;box-shadow:0 1em 2.8em #050d1d77,0 .19em #d6ab77;animation:rideDevelop 2.75s both;transform-origin:80% 25%}
+.duo #ridePrint>div{top:39%}
+#ridePrint>span{display:flex;align-items:center;gap:.5em;position:absolute;top:38%;right:4%;padding:.55em .81em;color:#fff5dd;border:1px solid #d9f4e457;border-radius:.48em;background:#0a2337ee;font-weight:700;animation:rideHint 1.7s both}
+#ridePrint>span svg{color:#ffca70}
+#ridePrint img{display:block;width:100%;height:min(8.2em,12.5vw);object-fit:cover;object-position:center;background:#172432;animation:rideReveal .75s ease-in both}
+#ridePrint strong,#ridePrint small,#ridePrint b{display:block;margin:.52em .24em 0}
+#ridePrint small{color:#664d37;letter-spacing:0;font-size:.84em;margin-top:.12em}
+#ridePrint b{font-size:.8em;color:#09715f;border-top:1px dashed #b4a47e;padding-top:.46em}
+@keyframes rideBlink{from{opacity:.52}to{opacity:0}}
+@keyframes rideHint{0%,86%{opacity:1}100%{opacity:0}}
+@keyframes rideReveal{from{opacity:.08}to{opacity:1}}
+@keyframes rideDevelop{
+ 0%{opacity:0;transform:translate(16%,84%) scale(.31) rotate(16deg)}
+ 15%{opacity:1;transform:translate(-5%,-3%) scale(1.06) rotate(-5deg)}
+ 24%,83%{opacity:1;transform:rotate(4deg)}
+ 100%{opacity:0;transform:translate(110%,-92%) scale(.35) rotate(17deg)}
+}
+/* 独立对话框保留后面暂停面板的位置和按键焦点。 */
+#rideBook{font-size:clamp(11.5px,min(1.58vw,2.3vh),20px);width:min(61em,94vw);color:#ffedca;border:1px solid #abd9dc5c;border-radius:1.2em;background:radial-gradient(ellipse at left top,#21505b,#102f40 47%,#0c2136);padding:1.35em 1.53em 1.3em;box-shadow:0 1.3em 5em #000a,inset 0 2px #fefeff1c;max-height:94vh;overflow:auto;font-variant-numeric:tabular-nums;scrollbar-color:#95b9bc #193849}
+#rideBook::backdrop{background:#071524d6}
+#rideBook header,#rideBook footer,#rideBook .filmTurn,#rideBook .ridePaper>div{display:flex;align-items:center;gap:.8em}
+#rideBook header{border-bottom:1px dashed #c3d2c539;padding-bottom:.93em}
+#rideBook header svg{color:#ffc773;width:2.3em;height:1.98em}
+#rideBook header b{font-size:1.53em;letter-spacing:.08em}
+#rideBook header span,#rideBook footer span{font-size:.91em;color:#c1d6d7;flex:1}
+#rideBook button{padding:.53em 1.05em;border:1px solid #c4e7e34a;border-radius:.54em;background:#081c2d8c;font-size:.97em;font-weight:750;white-space:nowrap}
+#rideBook kbd{background:#173947;border:1px solid #85b2b078;border-radius:.31em;color:#ffd38e;padding:.12em .46em;font:800 .93em/1.4 Consolas,monospace}
+#rideBook section{display:grid;grid-template-columns:minmax(0,1fr) 15em;gap:1.45em;margin:1.32em .17em 1.47em;align-items:center}
+#rideBook .ridePaper{position:relative;padding:1em 1em .85em;background:linear-gradient(156deg,#fff9ea,#ffedc9);color:#123d49;box-shadow:0 .21em #c69c68,0 .61em 1.47em #020c1f70;transform:rotate(-.65deg);min-width:0}
+#rideBook .ridePaper:before{content:"";position:absolute;top:-.36em;left:40%;width:20%;height:1.22em;transform:rotate(3.7deg);background:repeating-linear-gradient(124deg,#f0cd89d9 0 .6em,#fbd79fd9 .61em 1.2em)}
+#rideBook .ridePaper>img,#rideBook .ridePaper>.filmBlank{width:100%;height:min(21.76em,51vh);object-fit:contain;background:#0a1825;display:block}
+#rideBook .ridePaper>div{justify-content:space-between;margin:.62em .18em 0}
+#rideBook .ridePaper strong{font-size:1.23em}
+#rideBook .ridePaper small{color:#72563b;margin-top:.15em;font-size:.94em;font-weight:660;white-space:nowrap}
+#rideBook .ridePaper span{color:#be482b;font-weight:900;text-align:right}
+#rideBook .ridePaper>.filmBlank{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse,#f9e9c4,#ecd4a0);text-align:center;gap:.65em}
+#rideBook .filmBlank svg{height:4em;width:5em;color:#38716d;transform:rotate(-9deg)}
+#rideBook .filmBlank b{font-size:1.44em}
+#rideBook .filmBlank p{margin:0;line-height:2.18;font-weight:650}
+#rideBook .rideFrames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.61em}
+#rideBook .rideFrames>*{display:grid;place-items:center;height:5.33em;border:1px dashed #a7c8c74a;border-radius:.47em;color:#78a1ad;background:#0d23317a;font:700 1em Consolas,monospace}
+#rideBook .rideFrames button{overflow:hidden;position:relative;padding:0;border:.16em solid #688893a1}
+#rideBook .rideFrames button[aria-current=true]{border-color:#ffd06a;box-shadow:0 0 0 .15em #ffb43139}
+#rideBook .rideFrames img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#rideBook .rideFrames span{position:absolute;left:0;bottom:0;background:#071425c4;color:#fff1d5;padding:.12em .4em;border-radius:0 .4em 0 0;font-size:.82em}
+#rideBook .rideFrames [aria-current=true] span{background:#ffd06a;color:#162735}
+#rideBook .filmTurn{justify-content:space-between;margin-top:.87em}
+#rideBook .filmTurn button{font-size:1.23em;padding:.32em 1em}
+#rideBook button:disabled{opacity:.38;pointer-events:none}
+#rideBook footer{border-top:1px dashed #c3d2c539;padding-top:.93em}
+#rideBook .filmSave,#rideBook .filmConfirm{background:#ffc566;color:#39261d;box-shadow:0 .19em #ae6d36}
+#rideBook .filmConfirm{background:#fc845f;box-shadow:0 .19em #b0331f}
+@media(max-aspect-ratio:6/5){
+ #rideBook{font-size:clamp(11px,2.33vw,16px)}
+ #rideBook section{grid-template-columns:minmax(0,1fr)}
+ #rideBook aside{display:flex;flex-direction:column;gap:.61em}
+ #rideBook .filmTurn{margin-top:0}
+ #rideBook .ridePaper>img,#rideBook .ridePaper>.filmBlank{height:min(23em,39vh)}
+ #rideBook .rideFrames{grid-template-columns:repeat(8,minmax(0,1fr));gap:.32em}
+ #rideBook .rideFrames>*{height:4em}
+ #rideBook .rideFrames span{font-size:.73em}
+ #rideBook header{gap:.57em}
+ #rideBook header b{font-size:1.26em}
+ #rideBook footer,#rideBook header span{font-size:.89em}
+ #ridePrint>div{width:min(14.75em,29vw)}
+}
+@media(prefers-reduced-motion:reduce){
+ #ridePrint>i{display:none}#ridePrint img{animation:none}
+ #ridePrint>div{animation-name:rideReveal;animation-direction:reverse;animation-timing-function:steps(1,end)}
+}
+#rideLens{position:absolute;inset:29% 3.2% auto auto;width:min(15.7em,19vw);border:.24em solid #fff4de;border-radius:.58em;background:#102730;color:#ffefcb;font-size:clamp(11px,min(1.18vw,1.86vh),18px);box-shadow:0 6px 21px #00121b83;pointer-events:none;z-index:18;overflow:hidden}
+#rideLens img{position:static;display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+#rideLens span{display:block;text-align:center;font-weight:700;padding:.35em 0;font-size:.92em}
+body.duo #rideLens{width:min(14em,16vw);top:38%;right:1.7%}
+body:has(#modal:not([hidden])) #rideLens,#play.depotOpen #rideLens{display:none}
+@media(max-height:540px){#rideLens{font-size:10px;max-width:27vh}}

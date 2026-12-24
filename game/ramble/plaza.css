@@ -1,0 +1,106 @@
+/* 月台统一使用原来的 HUD 容器。上沿只留行程、钱包和货斗。 */
+body.yard #play > :not(#plazaHud):not(#roadGags):not(#gagLeft):not(#actWheel):not(#banterHud):not(#voiceBadge),body.yard #ridePrint,body.yard #play:before,body.yard #play:after{display:none!important}
+body.yard #shade{background:linear-gradient(180deg,#10182e42 0%,transparent 19%,transparent 66%,#0b102051 90%,#0b102081)}
+body.yard #view{cursor:none}
+#plazaHud{position:absolute;inset:0;--gold:#ffd070;--now:#73ffe1;--ink:#0c2136;--edge:clamp(13px,2.15vw,48px);--up:clamp(13px,2.65vh,43px);color:#fff4da;font-weight:750;font-size:clamp(12px,1.1vw,19px);text-shadow:0 1px 2px #13223032;line-height:1.4}
+#plazaHud svg,.plBill svg,.yardQuick svg,#menu .toNextStall svg{width:1.32em;height:1.32em;display:inline-block;flex:none;vertical-align:-.25em}
+.plStation,.plReceipt,.plBays,.plHelp,.plMessage,.plSide footer{background:linear-gradient(111deg,#0c263bf5,#0c1d32e6);border:1px solid #c1eef337;border-radius:.98em;box-shadow:0 .26em 1em #07101b24;position:absolute;display:flex;align-items:center;justify-content:center;gap:.79em}
+.plStation,.plReceipt{top:var(--up);min-height:4.48em;padding:.66em 1.16em;letter-spacing:.02em}
+.plStation{left:var(--edge);border-left:.29em solid var(--gold)}
+.plStation svg{width:1.72em!important;height:1.72em!important;color:var(--gold)}
+.plStation b,.plReceipt b{display:block;font-size:1.18em;font-weight:900;letter-spacing:.048em;line-height:1.32}
+.plStation small,.plReceipt small{display:block;font-size:.87em;color:#b1d0dc;margin-top:.22em;font-weight:650}
+.plReceipt{right:var(--edge);gap:1.14em}
+.plReceipt b{color:var(--gold)}
+.plReceipt b svg{width:1.05em!important;height:1.05em!important;vertical-align:-.12em!important}
+.plReceipt i{display:block;width:1px;height:2.2em;background:#b7e3ff36}
+#plazaHud kbd{display:inline-block;padding:.11em .4em;min-width:1.42em;text-align:center;background:#f7ebd2;color:#172c3b;border-radius:.34em;font-family:inherit;font-weight:900;letter-spacing:.01em;box-shadow:inset 0 -.145em #58381042;text-shadow:none;vertical-align:.018em;line-height:1.33;font-size:.974em}
+#plazaHud .plReceipt kbd{background:var(--gold);padding:.29em .52em}
+.plBays{left:50%;top:calc(var(--up) + .26em);transform:translateX(-50%);white-space:nowrap;padding:.59em 1.15em;border-radius:1.9em;font-size:.93em}
+.plBays svg{color:var(--now)}
+.plBays div{display:flex;gap:.22em}.plBays i{display:block;width:.45em;height:1em;border-radius:.10em;background:#476275;transform:skewX(-7deg)}.plBays i.full{background:var(--now)}
+.plBays span{color:#bedee9}.plBays kbd{background:#a4ceca!important;color:#0a2030}
+.plMessage{position:absolute;top:calc(var(--up) + 4.54em);left:50%;transform:translateX(-50%);padding:.5em 1.12em;border-radius:2em;background:#473023f2;border:1px solid #ffd68163;color:#ffe7b5;max-width:70%;text-align:center;font-size:1em}
+.plSide{position:absolute;inset:0}.plLeft{display:none}.duo .plLeft{display:block;right:50%;border-right:2px solid #ffe3bc9c;box-shadow:2px 0 #08132080}.duo .plRight{left:50%}
+.plAim{position:absolute;transform:translate(-50%,-50%);width:1.18em;height:1.18em;border-radius:50%;border:.139em solid #ffffffee;background:#14233733;box-shadow:0 .04em .22em #1b102bcc,inset 0 .03em .16em #1116288a;display:grid;place-items:center;transition:width .11s,height .11s}
+.plAim:before{content:"";display:block;width:.29em;height:.29em;background:white;border-radius:100%;box-shadow:0 1px 4px #00112480}
+.plAim.aimed{width:1.83em;height:1.83em;border-color:var(--now);background:#153e4e0d}
+.plAim.aimed.person,.plLeft .plAim.aimed{border-color:var(--gold)}
+.plAim.pulling{background:none;opacity:.78}
+.plAim.pulling:after{position:absolute;content:"";width:calc(100% + .9em);height:calc(100% + .9em);border-radius:50%;background:conic-gradient(#ffd574 var(--pressure),#04152545 0);mask:radial-gradient(closest-side,transparent 80%,black 83%)}
+.plHelp,.plSide footer{bottom:calc(var(--up) + 3.45em);left:50%;transform:translateX(-50%);padding:.59em 1.16em;font-size:1.11em;white-space:nowrap;max-width:97%;text-align:center;gap:.6em}
+.plHelp b,.plHelp strong,.plHelp small{margin:0}.plHelp strong{font-size:1.05em;color:#fff3d4}.plHelp b{font-size:1.07em;color:var(--gold)}
+.plHelp small{font-size:.87em;font-weight:630;padding-left:1em;line-height:1.56;border-left:1px solid #87adbf75;color:#e1eef8}
+.plHelp em{font-style:normal;color:var(--now)}.plHelp em.loss{color:#ffa083}
+.plSide footer{bottom:var(--up);background:#0c1e32de;gap:1.13em;color:#ebf0e9;padding:.64em 1.21em;font-size:.93em;max-width:99%;border-radius:.82em}
+.plSide footer span{white-space:nowrap}
+body.duo.yard .plSide footer{gap:.66em;padding:.62em .87em;font-size:clamp(10px,.98vw,17px);flex-wrap:wrap}
+body.duo.yard .plHelp{font-size:clamp(11px,1.07vw,18px);white-space:normal;width:max-content;flex-wrap:wrap}
+body.yard #play #roadGags,body.yard #play #gagLeft{bottom:calc(2.65vh + 8.3em);z-index:2}
+body.yard #play #roadGags:not(.gagPlay):not(.gagBlock){display:none}
+body.yard.duo #play #gagLeft{left:25%}
+body.checking #play{visibility:hidden}
+#lineTension{position:absolute;top:56.5%;left:50%;transform:translateX(-50%);font-size:.84em;font-weight:850;letter-spacing:.04em;background:#07192ddc;color:#ffe9b0;padding:.27em .77em .4em;border-radius:.5em;overflow:hidden;pointer-events:none}
+#lineTension:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:.18em;background:linear-gradient(90deg,#ffbf65 var(--line),#67edd4 0)}
+.duo #lineTension{left:75%}
+body.home .yardQuick{position:absolute;right:3.3vw;bottom:calc(11% + 4.44em);padding:.76em 1.13em;color:#ffe3a1;background:#192839ed;border:1px solid #ffe3896b;border-radius:.77em;gap:.64em;box-shadow:0 .2em .5em #08142a75;font-weight:750}
+.enterYard,.toNextStall{background:#1d635e!important;color:#fff1cd!important;border:1px solid #8bedcc76!important}
+.toNextStall{font-size:.96em;gap:.44em;padding:.66em 1.02em}
+
+body.checking #modal{background:radial-gradient(ellipse at center,#0a142483,#081325da);overflow:auto;align-items:safe center}
+.plBill{margin:1.15em auto;background:#fff1d1;color:#1b3343;font:650 clamp(12px,min(1.16vw,2.02vh),18px)/1.54 'Microsoft YaHei UI','PingFang SC',sans-serif;width:min(94vw,55em);border-radius:1.36em;border:.115em solid #ffe7b5;box-shadow:0 1.3em 5em #0509148c;position:relative;overflow:hidden;letter-spacing:.013em;text-shadow:none;font-variant-numeric:tabular-nums}
+.plBill header,.plBill footer,.billTop,.plBill aside>div,.billItem{display:flex;align-items:center;justify-content:space-between;gap:.82em}
+.plBill header{background:#16364a;padding:1.15em 1.73em;color:#ffefd1;position:relative}
+.plBill header:after{content:"";height:.25em;position:absolute;bottom:0;left:0;right:0;background:repeating-linear-gradient(128deg,#ffb14d 0 .79em,#ffecc9 .79em 1.52em,#328979 1.52em 2.31em,#ffefd3 2.31em 3em)}
+.plBill h2,.plBill h3,.plBill p{margin:0}.plBill h2{color:#fff0d4;font-weight:900;font-size:1.74em;letter-spacing:.05em}
+.plBill h2 span{color:#ffca62;font-weight:700}.plBill header small{color:#83e4c7;font-weight:650;font-size:.86em;letter-spacing:.185em}
+.plBill .plClose{border-radius:100%;background:#fce4b214;border:1px solid #d0eaff42;width:1.72em;height:1.72em;font-size:1.48em;color:#fff5ca;line-height:1;padding:0}
+.billBody{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(15em,1fr)}
+.plBill section,.plBill aside{padding:1.29em 1.72em 1.39em;min-width:0}
+.plBill section{display:flex;flex-direction:column;justify-content:space-between}
+.plBill aside{background:#f4e1b9;border-left:1.5px dashed #98764375}
+.plBill h3,.billTop b{font-size:1.27em;color:#163b4a;font-weight:900}
+.billTop small,.plBill footer small{font-size:.87em;color:#606662}
+.plBill aside>div{margin-top:.53em}
+.plBill aside>div b,.billItem>b{font-size:1.11em}
+.plBill aside .plDue{padding-top:.61em;margin-top:.66em;border-top:1px dashed #8166388e}
+.plBill .plDue b{font-weight:900;font-size:1.46em;color:#12645d}
+.plBill aside p{font-size:.86em;color:#715d4c;line-height:1.52;margin:.79em 0 1.11em}
+.billList{flex:auto;margin:.63em -.09em;max-height:min(39vh,22em);min-height:8.5em;overflow:auto;scrollbar-color:#967d588c transparent;scrollbar-width:thin}
+.billItem{padding:.4em .36em .4em .05em;border-bottom:1px dashed #a88d5a5e;gap:.7em}
+.billItem img.parcelThumb,.billItem i{width:3.94em!important;height:3.84em!important;object-fit:contain!important;position:static!important;transform:none!important;flex:none;display:grid;place-items:center;border-radius:.6em;background:#e8ce9c69;border:1px solid #bd9a6747}
+.billItem i svg{width:2em;height:2em;color:#257363}
+.billItem>div{margin-right:auto}.billItem small{display:block;color:#866844;font-size:.83em}
+.plEstimate{background:#deebc9;border-radius:.58em;color:#185348;padding:.66em .76em;font-size:.94em}
+.plEmpty{min-height:13em;display:grid;place-content:center;text-align:center;gap:.6em}
+.plEmpty svg{color:#ae824a;width:3.1em;height:3.1em;margin:auto}.plEmpty b{font-size:1.21em}.plEmpty p{font-size:.9em;font-weight:600;line-height:1.8;color:#766242}
+.plBill button{box-shadow:none;font-family:inherit;font-weight:800;transition:filter .14s,transform .15s;cursor:pointer;border:none;font-size:1em;padding:.49em .6em;background:#ecd4a4;color:#573f23}
+.plBill .plRemove{padding:.34em .72em;font-size:.87em;white-space:nowrap;color:#904621;border-radius:.5em}
+.plBill aside button{width:100%;justify-content:center;margin-top:.61em}
+.plBill .plPay{background:#ffb633;box-shadow:inset 0 -.17em #b0691699;border-radius:.63em;font-size:1.08em;gap:.65em;padding:.78em .65em;color:#472b19}
+.plBill .plBack{background:#155561;color:#fff2cc;padding:.67em;border-radius:.59em}
+.plBill .plLink{color:#47646b;background:none;font-size:.898em;padding:.29em .22em;text-decoration:underline;text-underline-offset:.21em}
+.plBill footer{padding:.76em 1.78em;background:#e4cfa96e;border-top:1px dashed #ae916555}
+.plBill button:hover,.plBill button:focus-visible{filter:brightness(1.08);outline:2px solid #d18436;outline-offset:1px}
+@media(max-width:980px){
+ #plazaHud{--edge:1.65vw;font-size:clamp(10px,1.42vw,14px)}.plStation,.plReceipt{font-size:.92em}.plBays{font-size:.83em}.plBays div,.plBays>span{display:none}
+ .plSide footer{gap:.72em}.plMessage{top:calc(var(--up) + 4.68em)}
+ body.home .yardQuick{right:4%;top:calc(3% + 7.9em);bottom:auto;padding:.7em 1em;font-size:clamp(10px,1.9vw,15px)}
+ body.duo.yard .plSide footer{gap:.4em;row-gap:.3em;padding:.49em .68em;max-width:98%;width:max-content}
+ body.duo.yard .plHelp{bottom:calc(var(--up) + 4.67em);padding:.46em .89em;font-size:11px}
+ body.duo.yard .plHelp small{line-height:1.43}
+}
+@media(max-width:650px){.plBays{display:none}.plSide footer{width:96%;white-space:normal;flex-wrap:wrap;padding:.49em .63em;gap:.4em}.plSide footer span:nth-child(n+6){display:none}.plHelp{bottom:calc(var(--up) + 4.8em);font-size:.94em;flex-wrap:wrap;width:max-content;white-space:normal}.plBill{max-height:none;width:96vw}.billBody{grid-template-columns:1fr}.billList{max-height:27vh}.plBill aside,.plBill section{padding:.8em 1.16em}.plBill aside>div,.plBill aside p{margin:.31em 0}.plEmpty{min-height:7em}.plEmpty svg{display:none}.plBill footer{gap:.32em;padding:.5em 1em}}
+@media(max-height:555px) and (min-width:651px){.plBill{font-size:clamp(10px,2.14vh,12px);margin:.5em auto}.plBill header{padding:.72em 1.2em}.plBill aside,.plBill section{padding:.73em 1.26em}.plBill aside>div,.plBill aside p{margin:.35em 0}.plBill footer{padding:.37em 1.16em}.plBill aside button{margin-top:.34em}.plBill .billList{max-height:33vh}}
+
+body.yard .plSide footer,body.yard .plHelp{width:max-content;max-width:97%}
+body.duo.yard .plSide footer{gap:clamp(4px,.65vw,17px)}
+body.duo.yard .plHelp{bottom:calc(var(--up) + 4em)}
+@media(max-width:900px){body.duo.yard .plHelp{bottom:calc(var(--up) + 5.35em)}}
+
+#loadingMirror{position:absolute;border:2px solid #ffecc6e6;box-shadow:0 .3em 1.35em #06112640,inset 0 0 0 1px #0d162364;z-index:3;overflow:hidden}
+#loadingMirror b,#loadingMirror span{background:#0a283ced;color:#ffe3aa;font-size:.8em;position:absolute;top:0;left:0;padding:.26em .69em;border-bottom-right-radius:.54em}
+#loadingMirror span{bottom:0;top:auto;left:auto;right:0;background:#0d544def;color:#cdf8d7;border-radius:.51em 0 0 0}
+.plMessage.canLoad{color:#fff3d5;background:#11604fed;border-color:#96ffdcee}
+
+.plHelp .plPaw{color:#ffd785;font-size:.86em}.billItem sup{display:inline-block;border:1px solid #b1391e;border-radius:.37em;color:#b5351a;padding:0 .28em;font-size:.73em;background:#ffd993;vertical-align:.19em}.result .plBonus{font-size:.89em;color:#aa411c;font-weight:850}

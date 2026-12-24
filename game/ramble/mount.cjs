@@ -1,0 +1,64 @@
+'use strict';
+module.exports=function({src,sub,patch,insert,has,parts}){
+ const before=(n,a,b)=>sub(n,a,b+a),after=(n,a,b)=>sub(n,a,a+b);
+ for(const f of ['traction','stall','paw','warehouse','delivery-cam','bazaar','welcome'])insert(f);
+ // 每次发货都从已提交的存档开始。原版、短单、夜市各存一份。
+ after('game','function enterMenu(which){','catStamp.clear();');
+ after('game','function startRun(training=false){','catStamp.clear();');
+ sub('game','const first=seedCode, keepDuo=duo, homeDuo=coop;', 'const first=seedCode, keepDuo=duo, homeDuo=coop,awarded=G.paw,look=roadGags.snapshot();');
+ after('game','setupRoute(first);coop=keepDuo;startRun(false);','catStamp.load(awarded);roadGags.carryOver(look);');
+ sub('game','net=gross+fare+bonus+rush+relay-G.spent;', 'pawReward=catStamp.settle(),net=gross+fare+bonus+rush+relay+pawReward-G.spent;');
+ sub('game','meta.cash+=gross+fare+bonus+rush+relay;', 'meta.cash+=gross+fare+bonus+rush+relay+pawReward;');
+ after('ui','${crewReceipt(r)}','${catStamp.slip(r)}');
+ after('runtime',' winchView();','catStamp.view();passport.view();');
+ sub('game',"const SAVE='nightCourier.charter.1'","const SAVE='nightCourier.plaza.1'");
+ sub('post',"btn('start','<div><strong>'+(saved&&saved.cash<Math.min(...palettes[saved.leg%4])?'领免费代送单':saved?'继续跑商':'去货站装车')","btn('yard','<div><strong>逛露天货站'");
+ before('post',"btn('kit-samples',","btn('start',icon('box')+' 快捷进货','yardQuick')+");
+ sub('post',"山城夜班　／　","露天货站　／　");
+ sub('post',"Tab 道具箱　·　长按 6 选动作，7 – 0 快捷互动","按住鼠标牵引　·　滚轮收放　·　长按 6 选动作");
+ before('ui',"${mode!=='home'?btn('home'", "${mode==='market'?btn('yard','逛露天货站','minor enterYard'):''}");
+ before('ui',"${btn('start',(trial?", "${btn('yard',icon('shop')+' 去下一站逛摊','toNextStall')}");
+ patch('dispatch/view.js',"<div class=\"ncActions\">${btn('start',","<div class=\"ncActions\">${btn('yard','逛露天货站','ncChoice')}${btn('start',");
+ before('ui','if(outfit.click(a))return;', "if(bazaar.click(a))return;");
+ before('post',"['box','道具箱'","['hand','橡皮手牵引','按住左、右键抓货物，转头或走动就能拖。上滚放远，下滚拉近。按住两键能托稳重货。转身太快会撞人撞货。E 提在手里，Q 放开。<br>露天货站把货送到黄线内，或拿稳按 F 传给装车搭档。回车核对，最后再付款。'],['van','抓马搭档','看向同伴按 [ 摘帽或给他戴上，] 贴签。双人同屏时司机可回敬，记得先停车。'],");
+ after('game','function enterMenu(which){',"bazaar.leave();traction.reset();");
+ after('game','function startRun(training=false){',"traction.reset();");
+ before('physics',"let a=eye(),d=dir(),best=8,out=null;","if(G.bazaar)return bazaar.look();");
+ after('physics',"function grab(i){","if(G.bazaar){bazaar.grip(i,false);return}");
+ after('physics',"function release(i){","if(G.bazaar){bazaar.drop(i);return}");
+ before('physics',"if(typeof sortSlot==='function'&&G.sort&&sortSlot(o)?.locked","traction.pin(hands[i],i);");
+ sub('physics',"dest.y-=.085;pull(o,dest,o.kind==='melon'?69:108,14.5,dt)","dest.y-=.085;if(!traction.tug(h,o,dest,i,dt))pull(o,dest,o.kind==='melon'?69:108,14.5,dt)");
+ before('physics',"for(let i=0;i<bodies.length;i++)for(let j=0;j<i;j++)","traction.roadPose(bodies,dt);");
+ sub('elastic','const ready=self&&partnerIndex<0?', 'const ready=self&&(partnerIndex<0||G.bazaar)?');
+ sub('elastic','const p=point(h);','const p=h.gripAt||point(h);');
+ sub('elastic',"aim.addScaledVector(right,(r+.019)*sign*.96).addScaledVector(f,-r*(type==='box'?.93:.55));","if(h.gripAt)aim.addScaledVector(right,(r+.008)*sign*.59).addScaledVector(f,.016);else aim.addScaledVector(right,(r+.019)*sign*.96).addScaledVector(f,-r*(type==='box'?.93:.55));");
+ sub('elastic',"h.visualPoint||point(h)","h.visualPoint||h.gripAt||point(h)");
+ before('runtime',"if(rideAlbum.key(e.code))", "if(G.bazaar){bazaar.key(e);return}");
+ after('runtime',"keys[e.code]=false;","if(G.bazaar){bazaar.up(e.code);return}");
+ before('runtime','if(!G.fall)beforeStep();','if(G.bazaar){bazaar.step(dt);return}\n ');
+ after('runtime','function pauseGame(show){',"if(G.bazaar){if(show)bazaar.review();else bazaar.resume();return}");
+ before('runtime',"if(G.act?.frame&&Math.abs", "if(G.bazaar)bazaar.mouse(e);\n ");
+ sub('runtime',"if(playing()){e.preventDefault();reel(e)}","if(playing()){e.preventDefault();if(G.bazaar)bazaar.wheel(e);else reel(e)}");
+ before('runtime',"if(mode===\"drive\")kitPlay.view();","if(G.bazaar){bazaar.render();return}traction.view();");
+ after('ui',"function hud(){","if(G.bazaar){bazaar.hud();return}");
+ after('ui',"rideAlbum.hud();","traction.hud();");
+ after('runtime','headwearPose(c,person)',";if(G.bazaar)bazaar.pose(c,person,self)");
+ sub('elastic','const gesture=pocket.otherHand(c,j,self)||',"const gesture=(G.bazaar&&bazaar.hand(c,j,self))||pocket.otherHand(c,j,self)||");
+ // 同屏两位玩家各持有自己的物体，分屏相机始终读同一份物理状态。
+ if(has('gags.js')){
+   sub('elastic','const gesture=(G.bazaar&&bazaar.hand(c,j,self))||','const gesture=roadGags.hand(c,j,self)||(G.bazaar&&bazaar.hand(c,j,self))||');
+   sub('playacts','(!c.walking||c===crew[seat])&&c.i!==seat','(G.bazaar||!c.walking||c===crew[seat])&&c.i!==seat');
+   sub('playacts','let other=crewActions.find();','let other=G.bazaar?bazaar.mate():crewActions.find();');
+   after('runtime',"if(G.bazaar)bazaar.pose(c,person,self)",";roadGags.pose(c,person,self)");
+   patch('dispatch/order.js','lastRun={quick:false,verified:',"const gag=G.log.filter(e=>e.gag).at(-1);if(gag&&highlights.length<4)highlights.push(gag);lastRun={quick:false,verified:");
+   after('runtime',"crewActions.driverLook()||banter.driverLook()","||roadGags.driverLook()");
+   before('runtime',"if(outfit.key(e.code))return;", "if(roadGags.key(e.code))return;");
+   before('runtime',"if(playing())kitPlay.released(e.code);","if(playing())roadGags.release(e.code);");
+   after('runtime',"if(show){nightAudit.resetTouch();","roadGags.cancel();");
+   after('runtime',"if(mode===\"drive\")kitPlay.view();","if(mode==='drive')roadGags.view();");
+   after('runtime','rideActing.step(dt);','roadGags.step(dt);');
+   after('game','function enterMenu(which){','roadGags.reset();');
+   after('game','function startRun(training=false){','roadGags.reset();');
+   after('ui','traction.hud();','roadGags.hud();');
+ }
+};

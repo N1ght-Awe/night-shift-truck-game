@@ -1,0 +1,26 @@
+      case 'jumpStep':
+      case 'jumpWood':{
+        const deck=name==='jumpWood';
+        noise(720,.062,.069,0,.61);noise(2470,.127,.033,.018,.75);
+        tone(deck?164:126,deck?239:213,.089,.043,0,'sine',.008);
+        break
+      }
+      case 'landStep':
+      case 'landWood':{
+        const deck=name==='landWood';
+        noise(deck?658:1011,.098,.103,0,.74);noise(1678,.082,.053,.042,.81);
+        tone(deck?158:106,61,.108,.092,0,'sine');tone(deck?209:136,84,.073,.05,.044,'sine');
+        if(deck)tone(326,239,.169,.022,.019,'sine');
+        break
+      }
+      case 'postRed':
+      case 'postMint':
+      case 'postDuo':{
+        const h=name==='postMint'?493.88:329.63;
+        noise(510,.049,.076,0,.77);tone(174,80,.152,.11,0,'sine');
+        (name==='postDuo'?[392,493.88,587.33,784,987.76]:[h]).forEach((hz,i)=>{
+           tone(hz*1.024,hz,.51,.092,.039+.081*i,'sine');
+           tone(hz*2.009,hz*2,.36,.025,.041+.081*i,'sine')
+        });
+        break
+      }

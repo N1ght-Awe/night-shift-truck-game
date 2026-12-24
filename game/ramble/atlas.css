@@ -1,0 +1,65 @@
+/* 可点选的邮路地图 */
+body.routeOpen #play{visibility:hidden}
+body.routeOpen #modal{display:grid;place-items:safe center;padding:1.7vh 1.45vw;overflow:auto;background:radial-gradient(ellipse,#0d203c88 5%,#071428e8)}
+body.home .atlasLaunch{position:absolute;right:3.3vw;bottom:calc(11% + 8.62em);padding:.76em 1.13em;color:#b5f3e3;background:#092232ed;border:1px solid #81dcce78;border-radius:.77em;gap:.64em;box-shadow:0 .2em .5em #08142a75;font-weight:850}
+.atlasLaunch small{font-size:.82em;color:#ffcf75}
+.mapCard,.stopSheet{position:relative;width:min(95.5vw,80em);background:#10273b;color:#fff3d5;border:1px solid #73989c93;overflow:hidden;border-radius:1.39em;box-shadow:0 1em 4em #0006;font:650 clamp(12px,min(1.29vw,2.09vh),20px)/1.47 "Microsoft YaHei UI",sans-serif;text-align:left;text-shadow:none;font-variant-numeric:tabular-nums}
+.mapCard :is(h2,p,main,section),.stopSheet :is(h2,h3,p){position:static;margin:0}
+.mapCard header,.stopSheet header,.mapCard header div{display:flex;align-items:center;justify-content:space-between;gap:.85em}
+.mapCard header,.stopSheet header{background:#163447;padding:.96em 1.44em;border-bottom:1px solid #cfecd329}
+.mapCard header b,.stopSheet header b{font-size:1.45em;font-weight:900}
+.mapCard svg,.stopSheet svg,.atlasLaunch svg,.routeOpen .atlasBack svg{width:1.34em;height:1.34em;vertical-align:middle;flex:none}
+.mapCard header div svg{width:1.66em;height:1.66em;color:#86ecce}
+.mapCard header small,.mapCard header>span,.stopSheet header small{font-size:.86em;color:#c2ddd8}
+.mapCard header>span{margin-left:auto}
+.mapCard button,.stopSheet button{font:inherit;box-shadow:none;line-height:1.35;border:1px solid transparent;color:inherit;cursor:pointer;white-space:normal;transition:background .15s,border .15s,filter .15s}
+.mapCard button:hover,.stopSheet button:hover{filter:brightness(1.13);transform:none}
+.mapCard .atlasBack,.stopSheet .atlasBack{display:flex;justify-content:center;gap:.28em;color:#ffedcd;border-radius:.69em;background:#253e50;padding:.59em .8em;border-color:#afdfd340}
+.atlasBack svg{transform:rotate(180deg)}
+.mapCard main{display:grid;grid-template-columns:1.74fr minmax(20em,1fr)}
+.mapHalf{background:#0b2132;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.atlasArt{position:relative;width:100%;aspect-ratio:1.5;flex:auto;min-height:22em}
+.atlasLandscape{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:.95}
+@keyframes postWalk{to{stroke-dashoffset:-63}}
+.postMarch{animation:postWalk 3s infinite linear}
+.mapCard .geoPin{position:absolute;transform:translate(-50%,-50%);padding:0;color:#d9e8da;background:transparent;border:0;display:grid;justify-items:center;align-items:center;gap:0;font-size:1em}
+.mapCard .geoPin:hover{transform:translate(-50%,-50%);z-index:3}
+.geoPin.town i{display:block;width:1.72em;height:1.72em;background:#ffb751;border:.29em solid #fcf2cc;box-shadow:0 0 0 .18em #1b2d43 inset,0 .2em .57em #001c2b99;border-radius:50%}
+.geoPin.town b,.geoPin.relay span{position:absolute;top:115%;left:50%;white-space:nowrap;transform:translateX(-50%);background:#0c2236ea;color:#fff2d2;border-radius:.43em;padding:.16em .52em;font-size:1em;pointer-events:auto;box-shadow:0 .16em .43em #08142785}
+.geoPin.town.homeStop b{background:#ffcf73;color:#263845}
+.geoPin.relay svg{padding:.47em;width:2.51em;height:2.51em;background:#223a49;border-radius:50%;border:.14em solid #7898a5;color:#d7edf0;box-shadow:0 .2em .57em #001c2b99}
+.geoPin.relay span{font-size:.88em;color:#d8e5e8}
+.geoPin.relay.open svg,.geoPin.relay.picked svg{color:var(--route);border-color:var(--route)}
+.geoPin.relay.picked svg,.geoPin.relay:hover svg{color:#192d3d;background:var(--route);box-shadow:0 0 0 .4em #ffffff26}
+.geoPin.relay.picked span{color:var(--route)}
+.atlasTabs{display:grid;grid-template-columns:1fr 1fr;gap:.4em;position:relative;padding:.74em .93em .88em}
+.atlasTabs button{background:#152f42;border-radius:.65em;color:#c3d5db;gap:.6em;font-size:.95em}
+.atlasTabs button i{color:var(--lc);font-size:.89em;font-weight:850}
+.atlasTabs button.glowing{background:#284355;border-color:var(--lc);color:#fff1d1}
+.itineraryBody{display:flex;flex-direction:column;gap:.73em;padding:1.39em 1.46em 1.25em;min-width:0}
+.itineraryRoute{display:flex;justify-content:space-between;color:var(--route);font-size:.94em}
+.itineraryBody h2{font-size:1.84em;line-height:1.15;letter-spacing:.025em}
+.itineraryBody p,.itineraryBody small{color:#b9ced6;font-size:.924em;line-height:1.68;font-weight:550}
+.itineraryStops{display:grid;gap:.55em;padding:.18em 0 .44em}
+.itineraryStops button{background:#1d384c;border-radius:.84em;text-align:left;height:auto;padding:1em .8em;justify-content:flex-start;align-items:flex-start;gap:.61em}
+.itineraryStops button span,.itineraryStops button>div{flex:1}
+.itineraryStops button>div{font-size:.91em}
+.itineraryStops button i{display:flex;align-items:center;justify-content:center;color:var(--route);background:#0b2537;border-radius:50%;width:2.28em;height:2.28em;flex:none}
+.itineraryStops strong{color:var(--route);font-size:.86em}
+.itineraryStops small{display:block;margin-top:.4em;font-size:.908em}
+.itineraryStops button.selected{border-color:var(--route);background:#2b475a}
+.atlasControls{margin-top:auto;display:grid;gap:.54em}
+.mapCard .atlasStart,.stopSheet .atlasStart{background:#ffc35e;box-shadow:inset 0 -.15em #63360946;color:#283030;border-radius:.7em;font-weight:900;justify-content:center;padding:.83em .95em}
+.mapCard .lineSelect{padding:.6em;background:#1a3a4c;color:#8aecd3;font-size:.93em}
+.atlasControls small{font-size:.82em;text-align:center}
+@media(max-width:980px){body.home .atlasLaunch{right:4%;top:calc(3% + 11.96em);bottom:auto;padding:.72em 1em;font-size:clamp(10px,1.9vw,15px)}}
+@media(max-width:740px){.mapCard main{grid-template-columns:1fr}.mapCard header>span,.mapCard header small{display:none}.atlasArt{min-height:22em}.mapCard main .mapHalf{font-size:.91em}.itineraryBody{gap:.47em;padding:1em 1.35em}.itineraryBody h2{font-size:1.45em}.atlasTabs{gap:.32em}.mapCard header{padding:.79em 1em}}
+@media(max-height:600px) and (min-width:741px){.mapCard{font-size:min(1.44vw,2.16vh)}.itineraryBody{gap:.47em}}
+
+/* 站点小传和手信。和车上的站长共用同一套角色。 */
+.mapCard .postPicture{position:relative;overflow:hidden;aspect-ratio:2.58;margin:.032em 0 .18em;border-radius:.79em;border:1px solid #bbd6d336}
+.mapCard .postPicture img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.mapCard .postPicture span{position:absolute;bottom:0;left:0;right:0;text-shadow:0 1px 2px #190f19;font-size:.89em;color:#ffefc4;padding:1.19em .83em .48em;background:linear-gradient(transparent,#0b182ddc)}
+.mapCard .letterContent{margin:0;border-radius:.7em;padding:.6em .8em;font-size:.925em;line-height:1.65;font-weight:650;background:#20384d;color:#ffdda0}
+@media (max-height:650px) and (min-width:741px){.mapCard .postPicture{aspect-ratio:2.88}.mapCard .letterContent{font-size:.887em}}
+

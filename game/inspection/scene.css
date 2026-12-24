@@ -1,0 +1,110 @@
+/* 单据、托运标签和回执 */
+.nc #menu,.nc #modal{isolation:isolate}
+.nc h1,.nc h2,.nc p,.ncHelp h2,.ncHelp p{margin:0}
+.ncCover,.ncResult,.ncHelp{pointer-events:auto;position:absolute;top:50%;left:5.5%;transform:translateY(-50%);text-align:left;color:#fff3d9;font-size:clamp(13px,1.16vw,19px);width:min(36vw,490px);max-height:94vh;overflow:auto;scrollbar-width:thin;line-height:1.54;padding:4px}
+.nc button,.ncHelp button{cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
+.nc button:active,.ncHelp button:active{transform:scale(.978)}
+.ncBrand{display:flex;align-items:center;gap:.77em;font-size:.88em;font-weight:700;color:#80f0d6;letter-spacing:.15em}
+.ncBrand svg{height:1.8em;width:3.52em}
+.ncCover h1{width:max-content;max-width:94%;font-size:clamp(32px,4.42vw,70px);font-weight:1000;line-height:1.25;margin:.24em 0 .15em;letter-spacing:-.05em;white-space:nowrap;text-shadow:0 .12em .15em #07162766;transform:skewX(-6deg);transform-origin:left bottom}
+.ncCover h1 span{color:#ff7954}
+.ncCover>p,.ncResult>p{color:#e0e5eb;margin:.6em 0 1.2em;font-weight:525;letter-spacing:.02em}
+.ncTicket{background:#ffedcc;color:#182c3e;border-radius:1.12em;overflow:hidden;padding:1.18em 1.3em 1.1em;box-shadow:0 7px 0 #9d683f,0 12px 30px #0003}
+.ncTicket header,.ncResult article header,.ncResult section,.ncHeadline,.ncActions,.ncOpts,.ncBoxLine,.ncLedgerHead{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.ncTicket header{font-size:.91em;font-weight:900;letter-spacing:.04em;border-bottom:2px dashed #cfb78d;padding:.1em 0 .8em;margin-bottom:.8em}
+.ncTicket header b{color:#af472b;font-size:.84em}
+.ncGroup{display:grid;grid-template-columns:1fr 1fr;border-radius:.65em;gap:.42em}
+.ncTicket .ncPick,.ncChoice,.ncStart{display:flex;align-items:center;justify-content:center;font-size:.93em;border:1px solid #d5bd95;color:#534632;border-radius:.63em;padding:.57em .18em;background:#fae2b9;font-weight:750;white-space:nowrap}
+.ncPick.selected,.ncPick.selected:hover{color:#e8fffa;background:#0e5654;border-color:#0e5654}
+.ncTicket .ncPick:hover{background:#dbb882}
+.ncTicket .ncPick.selected:hover{background:#146260}
+.ncTicket p{margin:.5em 0 .99em;font-size:.87em;line-height:1.55;color:#5a4931;min-height:3.05em}
+.ncActions{justify-content:stretch;gap:.52em;padding-top:.92em;border-top:2px dashed #cfb78d}
+.ncChoice,.ncStart{font-size:1em;padding:.88em .65em;border:none}
+.ncStart{flex:1;color:#fff6df;gap:.7em;background:#d44625}
+.ncStart:hover{background:#ac321a}
+.ncChoice{color:#253649;background:#efd4aa}.ncChoice:hover{background:#e9bf81}
+.ncStart svg{height:1.2em;width:1.2em}
+.ncCover small,.ncResult small{display:block;color:#dbe6ef;font-size:.79em;margin-top:1.8em}
+.ncOpts{pointer-events:auto;position:absolute;top:3%;right:2.25%;gap:.6em;font-size:.93em}
+.ncOpts button{display:flex;align-items:center;gap:.45em;padding:.68em .9em;background:#0b1c2cde;border:1px solid #ffffff4d;border-radius:.7em;color:#fff1dc}
+.ncOpts button svg{width:1.3em;height:1.3em}
+.ncHelp,.ncResult{font-size:clamp(13px,1.12vw,18px);padding:1.6em 1.85em;max-height:92vh;width:min(48vw,650px);background:#0c2035f8;border:1px solid #385872;border-radius:1.2em}
+.ncHelp{position:relative;top:auto;left:auto;transform:none;width:min(92vw,680px);color:#e5f6ff}
+.ncHelp p{color:#c1d3df;font-size:.94em;margin:.73em 0}
+.ncLine{display:grid;grid-template-columns:5.5em 1fr;gap:.47em;color:#e3dcc7;padding:.61em 0;border-top:1px solid #36556a;font-size:.94em}
+.ncLine span{font-weight:900;color:#70f0d8}
+.ncHelp .ncActions,.ncResult .ncActions{border:0}
+.ncHeadline{margin-top:.4em}
+.ncHeadline h2{font-size:1.8em}
+.ncHeadline strong{font-size:2.36em;color:#ffc35a;font-variant-numeric:tabular-nums}
+.ncResult>p{margin:.25em 0 .9em}
+.reviews{display:grid;gap:.85em}
+.ncResult article{background:#fff0d5;overflow:hidden;border-radius:.95em;color:#1d3040;line-height:1.46;padding:.85em 1.2em}
+.ncResult article header{font-size:1.15em;font-weight:950}
+.ncResult article header span{color:#9c381e;font-variant-numeric:tabular-nums}
+.ncBill,.ncWho{font-size:.86em;color:#64543f;margin-top:.15em}
+.ncResult article section{border-top:1.5px dashed #cfad7d;padding-top:.5em;margin-top:.5em;font-size:.9em}
+.ncResult article section span{color:#b55d13;letter-spacing:.14em}
+.ncResult .ncQuote{margin-top:.15em;color:#433426;font-size:.94em}
+.ncResult small{margin-top:.63em;line-height:1.48}
+
+#play.hasLedger #order,#play.hasLedger #feed,#play.hasLedger #guide,#play.hasLedger #fingers{display:none!important}
+#play.hasLedger #controls{font-size:.82em}
+#play.hasLedger #prompt{max-width:39%;z-index:3;font-size:.93em}
+#evidence,#ledger{position:absolute;z-index:1;pointer-events:none;letter-spacing:.02em;font-size:clamp(12px,1.07vw,18px)}
+#evidence{left:2.25%;top:15.4%;width:min(30vw,25em)}
+#ledger{right:2.25%;top:15.4%;width:min(27vw,24em);background:#0a1f33ed;border:1px solid #8ab0d55c;border-radius:.87em;padding:.77em .92em;color:#ffedcc}
+.ncLedgerHead{font-size:.92em;font-weight:800;border-bottom:1px dashed #7491a3;padding-bottom:.4em;color:#fff0d5}
+.ncLedgerHead span{font-size:.86em;color:#93edd4}
+.ncBoxLine{align-items:center;line-height:1.44;font-size:.87em;padding:.56em .22em 0;letter-spacing:0}
+.ncBoxLine b{display:grid;flex:0 0 1.77em;place-items:center;background:#52dec5;color:#13253a;height:1.77em;border-radius:.43em}
+.ncBoxLine:last-child b{background:#ffbb51}
+.ncBoxLine span{flex:1;color:#cfdeed}
+.ncBoxLine.inside span{color:#fff1bc;font-weight:700}
+.ncBoxLine i{color:#bed3e2;font-style:normal}
+.ncBoxLine .reRoute{color:#ff916c;font-weight:bolder}
+.ncEvidence{text-align:left;background:#0b1f34ed;border-radius:.82em;padding:.8em 1.05em;color:#d4e8f4;font-size:.99em;line-height:1.48;border:1px solid #8ab0d55c}
+.ncEvidence b{display:block;color:#77edd4;margin-bottom:.21em;font-size:1.06em}
+.ncEvidence.amber b{color:#ffc476}
+.ncEvidence small{display:block;color:#ffc479;font-size:.91em;margin-top:.25em}
+.ncProgress{background:#455971;height:.54em;border-radius:.3em;overflow:hidden;margin:.42em 0}
+.ncProgress i{background:#ffae53;display:block;height:100%}
+.duo #evidence{left:51.4%;top:13.8%;width:min(30vw,25em)}
+.duo #ledger{top:auto;bottom:17%;right:1.75%;width:min(29vw,24em)}
+.duo #play.hasLedger #prompt{font-size:.85em;left:25%;top:16%}
+.duo #play.hasLedger #controls{font-size:.76em;max-width:47%}
+@media(max-width:1050px){.ncCover{width:min(410px,46vw)}.ncResult{width:53vw}.ncChoice,.ncStart{font-size:.92em}}
+@media(max-aspect-ratio:6/5){.ncCover,.ncResult{width:min(92vw,470px);left:50%;transform:translate(-50%,-50%);top:53%;max-height:86vh}.ncOpts{top:1.2%;font-size:11px}.ncCover>p,.ncCover small{text-shadow:0 1px 4px #000}.ncCover h1{font-size:3.2em}#evidence{width:44vw;top:12.5%}#ledger{width:42vw;top:12.5%}.ncResult{padding:1.25em}#play.hasLedger #controls{white-space:normal;max-width:95%}}
+@media(max-height:667px){.ncCover{font-size:12px}.ncTicket{padding:.8em 1em}.ncCover h1{font-size:3em}.ncCover>p{margin:.32em 0 .55em}.ncTicket p{margin:.3em 0 .57em;min-height:0}.ncResult article{padding:.69em}.ncEvidence,#ledger{font-size:11px}}
+@media(max-width:520px){.ncCover h1{font-size:2.75em}.ncCover,.ncResult{font-size:12px}.ncActions{gap:.36em}.ncEvidence,#ledger{font-size:10px}.ncTicket{padding:.84em}.ncOpts button{font-size:1.04em}}
+
+.ncTriple{grid-template-columns:1fr 1fr 1fr}
+.ncTriple .ncPick{font-size:.91em}
+#ledger .ncBoxLine b,#ledger .ncBoxLine:last-child b{background:#ffbb51}
+#ledger .ncLedgerHead:only-child{border:0;padding-bottom:0}
+.ncResult .ncSummary{margin:-.36em 0 1em;color:#9ee9d9;font-size:.93em}
+.ncResult .reviews article:only-child .ncQuote{font-size:1.12em;padding:.21em 0}
+.ncTicket .ncPick.selected{background:#0d5956;color:#e2fff9}
+.ncMid,.ncBack{margin-top:.47em;border-top:1px solid #486174;padding-top:.45em;color:#83f5db;font-weight:bold;font-size:.86em}
+.ncMid.past{color:#ffc085}.ncBack{color:#fff2d9;font-size:.82em}
+#play.hasLedger #dock{z-index:2}
+@media(max-height:610px){.ncMid,.ncBack{margin-top:.24em;padding-top:.28em}.ncBoxLine{padding-top:.35em}}
+/* 黄线停车尺只留在驾驶视角，靠站时将查验消息放在停车尺下方。 */
+body:not(.duo) #play.hasLedger:has(#dock:not([hidden])) #evidence{top:calc(3vh + 12.45em);left:1.8%}
+.duo #play.hasLedger:has(#dock:not([hidden])) #prompt{top:calc(3vh + 15.3em);left:24%;max-width:42%}
+#play.hasLedger.kitOpen :is(#evidence,#ledger),#play.hasLedger.together :is(#evidence,#ledger){visibility:hidden}
+/* 队友头像下方的忙碌灯只在操作期间亮，司机自行决定何时松油。 */
+#play #crew .seat{overflow:visible}
+.ncTask{display:inline-flex;align-items:center;gap:.43em;position:absolute;left:50%;top:calc(100% + .45em);transform:translateX(-50%);white-space:nowrap;color:#ffe7b4;font-style:normal;font-size:clamp(11px,.9vw,15px);padding:.35em .65em .37em;background:#302616f7;border:1px solid #d39f4077;border-radius:.77em;line-height:1.18;font-weight:bold}
+.ncTask em{display:block;width:.62em;height:.62em;border-radius:50%;background:#ffd762;box-shadow:0 0 .58em #ffad24f2}
+#dashboard .ncPace{position:absolute;left:0;bottom:calc(100% + .5em);font-size:.91em;font-weight:700;white-space:nowrap;background:#261e14ed;border:1px solid #f6ae5b88;color:#ffcb77;padding:.61em .93em;border-radius:.72em}
+#dashboard .ncPace.safe{color:#88f7d7;border-color:#60ecbe66;background:#0b2825f2}
+.duo #play.hasLedger #ledger,.duo #play.hasLedger #evidence{top:max(15.6%,calc(var(--top) + 6.5em));bottom:auto;width:min(23.18vw,24em);font-size:clamp(11px,.98vw,17px)}
+.duo #play.hasLedger #ledger{right:1.22%}
+.duo #play.hasLedger #evidence{left:51.22%}
+.duo #play.hasLedger #map:not(:empty){left:auto;right:1.2%;top:max(15.6%,calc(var(--top) + 6.5em));width:max-content;max-width:23.2vw}
+.duo #play.hasLedger #map .book{max-width:100%;font-size:clamp(9px,.86vw,14px)}
+.duo #play.hasLedger #map .book svg{max-width:21vw;height:auto}
+@media(max-height:595px){.duo #play.hasLedger :is(#ledger,.ncEvidence){padding:.55em .74em}.duo #play.hasLedger .ncBoxLine{padding-top:.22em}.duo #play.hasLedger #focus[data-place=slim]{top:62%}}
+

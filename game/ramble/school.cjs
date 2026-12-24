@@ -1,0 +1,20 @@
+'use strict';
+module.exports=kit=>{
+ const {src,insert,sub,patch}=kit;
+ const p=(a,b)=>patch('ramble/bazaar.js',a,b);
+ insert('control-hands');
+ sub('runtime','grab(e.button===0?0:1)','softGrip.down(e.button===0?0:1)');
+ sub('runtime','releaseButton(e.button===0?0:1)','softGrip.up(e.button===0?0:1)');
+ sub('runtime','if(G.bazaar)bazaar.wheel(e);else reel(e)','if(softGrip.wheel(e))return;if(G.bazaar)bazaar.wheel(e);else reel(e)');
+ sub('physics','function releaseAll(){pendingGrabs','function releaseAll(){softGrip.clear();pendingGrabs');
+ sub('physics','function releaseButtons(){releaseButton(0);releaseButton(1)}','function releaseButtons(){softGrip.clear();for(let i=0;i<2;i++)if(!hands[i]?.sticky)releaseButton(i)}');
+ sub('physics','pendingGrabs[i]=null;grab(i);','pendingGrabs[i]=null;grab(i);if(hands[i]&&q.sticky)hands[i].sticky=true;');
+ const from='if(h.miss){if(h.age>.29)hands[i]=null;continue}',to='if(h.miss){softGrip.seek(i,h,dt);continue}';
+ sub('physics',from,to);p(from,to);
+ p('return {turnTo,other','return {ray,turnTo,other');
+ p("audio('release');W.say(s,seat||s.q&&!duo?'瞄准货物再伸手　·　R 找货　T 找道具':'J / K 瞄货，L 抓住',1.65);return","audio('release');return");
+ sub('elastic','h.miss?Math.sin(PI*sat(h.age/.29)):1-Math.pow(1-sat(h.age/h.reach),1.55)','1-Math.pow(1-sat(h.age/(h.miss?.155:h.reach)),1.55)');
+ sub('elastic','v=h.miss?sat(h.age/.29):sat(h.age/h.reach),p=h.miss?Math.sin(v*PI):1-Math.pow(1-v,1.55);','v=sat(h.age/(h.miss?.155:h.reach)),p=1-Math.pow(1-v,1.55);');
+ sub('elastic','if(s.h.miss)s.life=0','if(s.h.miss)s.life=s.returnTime=Math.min(s.returnTime,.28)');
+ require('./school-ui.cjs')(kit);
+};
