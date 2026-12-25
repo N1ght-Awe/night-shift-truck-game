@@ -13,7 +13,7 @@ using System.Threading;
 namespace NightCourier {
     internal sealed class Room : IDisposable {
         const int Limit=49152;
-        const string Protocol="NC5.3/";
+        const string Protocol="NC5.4/";
         static readonly UTF8Encoding Text=new UTF8Encoding(false,true);
         readonly Action<string> post;
         readonly object gate=new object();

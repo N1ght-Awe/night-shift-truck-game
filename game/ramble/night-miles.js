@@ -68,12 +68,33 @@ const nightMiles=(()=>{
      for(let s=starts+Math.floor(252+rand()*103);s<end-72;s+=396+Math.floor(rand()*122)){
        const at=place(s,134);if(at)j.boxes.push({s:at,side:rand()<.5?-1:1,start:-1,hit:0})
      }
+     // 先给邮袋留出完整的牵引、投递、倒车拾回窗口，再在其间放置可抓的补给。
+     if(!j.calls.length){
+       const easy=[];
+       for(let z=starts+38;z<end-66;z+=5)if(ok(z,-9)&&j.pumps.concat(j.boxes).every(p=>Math.abs(z-p.s)>21))easy.push(z);
+       const s=easy[0],to=easy.find(z=>z>s+131);
+       if(to)j.calls.push({s,to,side,state:0,by:-1,help:-1,age:0,mask:0})
+     }
+     if((G.travel&&!trial||online())&&end>950){
+       const safe=z=>ok(z,-6)&&busy.every(p=>Math.abs(p-z)>30)&&j.calls.every(c=>z<c.s-38||z>c.to+50);
+       for(let zone=0;zone<(end>2550?2:1);zone++){
+          const start=starts+Math.round((end-starts)*((zone?.63:.22)+.07*rand()));
+          for(let n=0;n<136;n++){
+             const s=start+(n%2?-1:1)*Math.ceil(n/2)*7;
+             if(!safe(s))continue;
+             j.calls.push({s,to:s,side:rand()<.5?-1:1,supply:true,state:0,by:-1,help:-1,age:0,mask:0});break
+          }
+       }
+     }
+     j.calls.sort((a,b)=>a.s-b.s);
      // 不让坑洞被临时摊位、邮包板或滚桶遮住。
      const data=j.calls.flatMap(x=>[x.s,x.to]).concat(j.pumps.map(x=>x.s),j.boxes.map(x=>x.s));
-     G.hazards=G.hazards.filter(h=>h.fork||data.every(s=>Math.abs(h.s-s)>10));G.pitCount=G.hazards.length
+     G.hazards=G.hazards.filter(h=>h.fork||data.every(s=>Math.abs(h.s-s)>10));G.pitCount=G.hazards.length;
+     weatherFront.build(j)
    }else{
      const s=end===274?82:Math.max(82,Math.round(end*.56));
-     j.lane.push({s,end:s+27,kind:1,wide:false,edge:1})
+     j.lane.push({s,end:s+27,kind:1,wide:false,edge:1});
+     if(end>=240)j.calls.push({s:31,to:157,side:rand()<.5?-1:1,state:0,by:-1,help:-1,age:0,mask:0})
    }
  }
  function init(){
@@ -100,15 +121,16 @@ const nightMiles=(()=>{
      const p=body.wheels[i],k=enabled?roadAt(j,p):0,s=paths[k];
      if(k)kind=k;
      const tire=1-Math.max(0,100-j.rubber[i])*.0031;
-     const mu=(1-(1-s.mu)*clamp(.51+speed*.036,.52,1))*tire;
+     const mu=(1-(1-s.mu)*clamp(.51+speed*.036,.52,1))*tire*weatherFront.effects(p,k,speed);
      if(i<2)front+=mu*.5;else back+=mu*.5;
      if(i&1)right+=mu*.5;else left+=mu*.5;
-     drag+=s.roll*.25;noise+=s.dent*.25;
-     if(enabled&&speed>5)j.rubber[i]=Math.max(17,j.rubber[i]-dt*speed*(s.salt+(G.drift&&i>=2?.116:0)))
+     const offRoad=G.shift&&meta.up.mud&&(k===4||k===2);
+     drag+=s.roll*(offRoad?.14:.25);noise+=s.dent*.25;
+     if(enabled&&speed>5)j.rubber[i]=Math.max(17,j.rubber[i]-dt*speed*(s.salt*(offRoad?.54:1)+(G.drift&&i>=2?.116:0)))
    }
    j.front=front;j.back=back;j.mu=(front+back)*.5;j.pull=right-left;
    j.kind=kind;j.drag=drag;j.noise=noise;
-   j.load=Math.round(G.weight*1590);
+   j.load=Math.round(G.weight*1590)+goods.reduce((n,o)=>n+(!o.dead&&o.bill?.kind===o.kind?o.bill.extraKG||0:0),0);
    // 乘员、货物都增加惯性，人数只计当前车内的真人和本机选中的同伴。
    G.weight=(j.load*1.75+Math.max(0,lineup.members().filter(c=>!c.loose&&!c.offTruck).length-1)*61)/1480;
    j.peak=Math.max(j.peak,G.s);j.heat=Math.max(0,j.heat-dt*(2.46+speed*.18));
@@ -137,7 +159,7 @@ const nightMiles=(()=>{
  }
  function force(dt,pull){
    const j=mile();
-   return Math.max(.34,pull*(.63+.37*j.back)-j.drag*.82)*G.edge.traction
+   return Math.max(.34,pull*(.63+.37*j.back)*weatherFront.power(G.speed)-j.drag*.82)*G.edge.traction
  }
  function lateral(dt,sign,drift,brake){
     const j=mile(),v=G.speed;
@@ -158,6 +180,7 @@ const nightMiles=(()=>{
  }
  function damage(index,force){
    if(!eligible()||force<1.8)return;
+   weatherFront.bump(index,force);
    const j=mile();j.rubber[index]=Math.max(17,j.rubber[index]-(force-1.8)*(meta.up.shock?1.22:2.55));
    if(j.rubber[index]<62&&t-j.stamp>7){j.stamp=t;tip(tireNames[index]+'轮磨损　·　停车后 Tab 检修')}
  }
@@ -180,6 +203,7 @@ const nightMiles=(()=>{
  // 路面覆盖层使用原道路的分块和灯光着色器，不新增按米绘制的网格。
  function paint({loc,quad}){
    const j=mile();if(!j)return;
+   weatherFront.paint({loc,quad});
    const width=G.cliff?3.69:4.42;
    let seed=seedCode>>>0;
    const rand=()=>((seed=Math.imul(seed,747796405)+2891336453>>>0)/4294967296);
@@ -233,10 +257,10 @@ const nightMiles=(()=>{
      }
    }
    for(const call of j.calls){
-     for(const stop of [0,1]){
-       const side=call.side,s=stop?call.to:call.s,x=side*(width-.18),col=stop?0xf79c35:0x27ac99;
+     for(const stop of call.supply?[0]:[0,1]){
+       const side=call.side,s=stop?call.to:call.s,x=side*(width-.18),col=call.supply?0x447dd1:stop?0xf79c35:0x27ac99;
        const {box,glow}=loc(s);
-       mark(s+1,stop?'慢行投递':'招手捎信',side,stop?'#ad4a2d':'#166458',3.18);
+       mark(s+(stop?4.8:1),call.supply?'伸手补给':stop?'抛进橙圈':'招手捎信',side,call.supply?'#195377':stop?'#ad4a2d':'#166458',3.18);
        box(x,.1,0,1.04,.19,1.26,0x272e48);box(x,.88,0,.77,1.52,.91,col);box(x,1.65,0,.9,.096,1.02,0xffe4ae);
        box(x,1.28,-.49,.6,.16,.07,0x192642);box(x,1.54,-.51,.54,.054,.076,0xfee269);
        box(x,1.88,.26,.085,.71,.085,0x1a2b41);glow(x,2.22,.23,2.85,2.85,col);box(x,2.25,.22,.35,.28,.35,col);
@@ -263,7 +287,15 @@ const nightMiles=(()=>{
    const box=(x,y,z,w,h,d,c)=>piece(new T.BoxGeometry(w,h,d),c,x,y,z);
    const ring=(x,y,z,w,h,c)=>piece(new T.CylinderGeometry(w,w,h,12),c,x,y,z);
    const dark=0x272f4b,cream=0xffedb3;
-   if(kind==='bag'){
+   if(kind==='supply'){
+     shiftArt.crate(g,0x4375b3,.58);
+     for(const side of [-1,1]){
+        box(0,0,.257*side,.137,.038,.02,cream);
+        box(0,0,.257*side,.038,.137,.02,cream)
+     }
+     g.userData.edge=piece(new T.TorusGeometry(.49,.02,5,32),0xb8ecff,0,0,0);
+     root.add(g)
+   }else if(kind==='bag'){
      box(0,-.019,0,.61,.461,.32,0x16ad99);
      box(0,.108,.072,.657,.253,.234,0x5cdeba);box(0,.053,.189,.233,.074,.034,0x136857);
      for(const side of [-1,1]){box(side*.223,0,0,.065,.492,.365,0x243e4c);box(side*.223,-.03,.193,.095,.108,.03,0xffbf3e)}
@@ -291,17 +323,17 @@ const nightMiles=(()=>{
  function bag(j,call){
    if(!call)return null;
    if(!j.token||j.token.call!==call){
-     const obj=prop('bag');j.token={kind:'mail',postbag:true,call,obj,p:V(0,0,0),v:V(0,0,0),r:bagScale,h:.245}
+     const obj=prop(call.supply?'supply':'bag');j.token={kind:'mail',postbag:true,call,obj,p:V(0,0,0),v:V(0,0,0),r:bagScale,h:.245}
    }
    const o=j.token;
    if(call.state===0)o.p.copy(localPoint(call.s,call.side*(G.cliff?3.03:3.68),2.57+.064*Math.sin(t*4)));
    if(call.state===2)o.p.set(-1.27,1.16,.42);
    return o
  }
- const current=()=>mile()?.calls.find(c=>c.state>=0&&c.state<3);
+ const current=()=>mile()?.calls.find(c=>c.state>=0&&c.state!==3);
  function focus(){
     if(!eligible())return;
-    const c=current();if(!c||c.state!==0||Math.abs(c.s-G.s)>9)return;
+    const c=current();if(!c||![0,5].includes(c.state)||!c.state&&Math.abs(c.s-G.s)>9)return;
     const o=bag(mile(),c);return eye().distanceTo(o.p)<7.7?o:null
  }
  function aimed(other){
@@ -313,8 +345,8 @@ const nightMiles=(()=>{
  }
  function tug(o,h,dest,dt){
    const c=o.call;
-   if(c.state<0||c.state>=2)return;
-   if(c.state===0){c.state=1;c.by=seat;c.age=0;o.v.set(0,0,0);tip(names[seat]+'勾住邮袋了！向下滚轮，把它拉进车里')}
+   if(![0,1,5].includes(c.state))return;
+   if(c.state!==1){c.state=1;c.by=seat;c.picker=names[seat];c.age=0;o.v.set(0,0,0);tip(names[seat]+'勾住'+(c.supply?'补给箱':'邮袋')+'了！向下滚轮，把它拉进车里')}
    c.mask|=1<<seat;
    const aim=dest.clone();aim.y=clamp(aim.y,.62,2.0);
    if(h.len<=1.26){aim.x=clamp(aim.x,-1.3,1.3);aim.z=clamp(aim.z,-2.35,2.45)}
@@ -341,17 +373,22 @@ const nightMiles=(()=>{
       o.v.y-=dt*4.7;o.v.multiplyScalar(Math.exp(-dt*1.1));o.p.addScaledVector(o.v,dt);
       const inside=Math.abs(o.p.x)<1.68&&o.p.z> -2.9&&o.p.z<2.98&&o.p.y>-.16;
       if(inside&&c.age>.175){
-        releaseBag(o);c.state=2;signal(1,c.by);audio('receive');tip(names[c.by]+'把信袋收上车了　·　前方橙色台慢行投递');
+        if(c.supply){
+          releaseBag(o);c.state=3;j.kits=Math.min(4,j.kits+1);
+          if(G.shift)G.shift.rolls++;
+          const msg=names[c.by]+'捞到了补给！胶带 +1，补胎工具至多带 4 份';
+          tip(msg);event(msg,c.by);signal(9,c.by);audio('receive');return
+        }
+        releaseBag(o);c.state=2;signal(1,c.by);audio('receive');tip(names[c.by]+'收好信袋　·　靠近橙圈后 R 看圈，F 抛投');
         event(names[c.by]+'收到了路边邮袋',c.by)
       }else if(!linked&&c.age>.32){
-        releaseBag(o);c.state=-1;tip('邮袋没进车，继续下一站。')
+        releaseBag(o);
+        if(c.pos){c.state=5;o.dead=false;tip('没拉上来，还能再伸手。')}
+        else if(Math.abs(c.s-G.s)<9){c.state=0;o.dead=false;tip('没拉上来，靠近再抓一次。')}
+        else {c.state=-1;tip('没拉进车，继续下一站。')}
       }
    }
-   if(G.s>c.to+9&&c.state>=0&&c.state<3){releaseBag(o);c.state=-1;tip('错过橙色邮台了，这单不扣钱。');return}
-   if(c.state===2&&Math.abs(G.s-c.to)<=7&&G.speed<7.24){
-     c.state=3;c.help=0;const reward=22+(c.by>0?8:0);j.total+=reward;signal(2,0);audio('cash');
-     tip('邮袋送达！'+(c.by?'两人协作 ':'')+'+¥'+reward);event(names[0]+(c.by?'慢行投出'+names[c.by]+'接来的信袋':'独自捎信成功')+' +¥'+reward,0);releaseBag(o)
-   }
+   dropRing.step(j,c,o,dt,signal,tip,releaseBag)
  }
 
  function rolling(j){return j.boxes.find(b=>b.s-G.s<86&&b.s-G.s> -18&&!b.hit)}
@@ -382,6 +419,7 @@ const nightMiles=(()=>{
    if(panel)panel.hidden=true
  }
  function show(){
+    dropRing.draw();
     for(const o of Object.values(modelCache))o.visible=false;
     if(!eligible())return;
     const j=mile(),b=rolling(j),c=current();
@@ -392,7 +430,7 @@ const nightMiles=(()=>{
       barrel.rotation.set(0,p.yaw,-x/.53,'YXZ')
     }
     if(c&&(c.state>0||Math.abs(c.s-G.s)<65)){
-      const o=bag(j,c);o.obj.visible=true;o.obj.userData.edge.visible=!c.state;
+      const o=bag(j,c);o.obj.visible=true;o.obj.userData.edge.visible=!c.state||c.state===5;
       o.obj.position.copy(o.p);o.obj.rotation.set(0,c.state===2?1.63:.13*Math.sin(t*2.55),c.state===1?clamp(-o.v.x*.14,-1,1):.068*Math.sin(t*3))
     }
  }
@@ -404,7 +442,8 @@ const nightMiles=(()=>{
    const free=pump(),worst=Math.min(...j.rubber);
    if(free){
       free.used=1;j.kits=Math.min(4,j.kits+1);j.heat=0;
-      j.rubber.fill(100);signal(0,i);audio('engage');tip(names[i]+'补好了四条胎，领到 1 份补胎工具');event(names[i]+'在保养点整备了车',i);return
+      if(G.shift){G.shift.rolls++;weatherFront.service(G.shift,i)}
+      j.rubber.fill(100);signal(0,i);audio('engage');tip(names[i]+'补好了四条胎，工具 +1'+(G.shift?'　胶带 +1':''));event(names[i]+'在保养点整备了车',i);return
    }
    if(!j.kits){signal(5,i);tip('工具用光了，前方找蓝色停靠点。');return}
    if(worst>=99&&j.heat<28){signal(7,i);tip('车况良好，留着补胎工具吧。');return}
@@ -413,37 +452,59 @@ const nightMiles=(()=>{
  }
  function roadCall(who=seat){
    if(!eligible())return;
-   const text=preview(168)||{title:'前方安全',dist:168,s:G.s+168};
-   flashCall(text,who)
+   const sign=G.reverse?-1:1,reach=Math.max(0,Math.min(168,G.reverse?G.s:G.total-G.s));
+   const next=preview(reach);
+   if(!online()&&(!next||next.tag==='弯')&&!G.reverse){teamSay(who,paceBends());return}
+   flashCall(next||{title:'未见路标',dist:Math.floor(reach),s:G.s+sign*reach},who)
  }
- const calls=['前方安全','前方左弯','前方右弯','左侧有坑','右侧有坑','积水','碎石','搓板路','泥浆','左侧捎信','右侧捎信','橙色邮台','左边有滚桶','右边有滚桶','免费保养点'];
+ const calls=['未见路标','前方左弯','前方右弯','左侧有坑','右侧有坑','积水','碎石','搓板路','泥浆','左侧捎信','右侧捎信','橙色邮台','左边有滚桶','右边有滚桶','免费保养点','左侧补给箱','右侧补给箱',
+   '浅滩','起伏路面','左侧申报','右侧申报',...paths.slice(1).flatMap(l=>['左侧'+l.title,'右侧'+l.title])];
  function flashCall(text,i){
     const j=mile();j.notify=1+i;j.mark=t+5.5;
-    const code=Math.max(0,calls.indexOf(text.title.replace(/^[左右]侧(?=积水|碎石|搓板路|泥浆)/,'')));
+    const code=Math.max(0,calls.indexOf(text.title));
     j.alert=[code,text.s,i,j.mark];
-    tip(names[i]+'　“'+text.title+'，'+text.dist+' 米！”',3.6);
+    const word=(G.reverse?'往后 ':'')+text.dist+' 米'+(code?'，'+text.title+'！':'内未见路标。');
+    if(!online()){
+       const extra=code&&['水','坡','路','险','坑','检'].includes(text.tag)?' '+text.tip:'';
+       radioSay(i,word+extra,i?'directions':'relay',0)
+    }else tip(names[i]+'　“'+word+'”',3.6);
     G.speaker=i;G.spokeUntil=t+3.6
+ }
+ // 路书、队友报路和驾驶提示共用路面边界，倒车时先遇到的是路段的另一端。
+ function terrain(j,add){
+    for(const h of j.hills||[]){
+       const at=G.reverse?h.hi:h.lo;
+       if(h.ford)add(at,'浅滩','提前收油，保持直行过水','水','#8cdef5');
+       else add(at,'起伏路面','坡前减速，抓稳包裹和车沿','坡','#ffca7c')
+    }
+    const job=G.shift?.job;
+    if(job?.code===2&&!job.passed&&!job.b.o.dead&&job.b.o.kind===job.b.kind){
+       add(job.checkAt,(job.passSide<0?'左':'右')+'侧申报','绿灯侧降到 26 km/h 以内，或先藏好暗格件','检','#d6b6ff')
+    }
  }
  function chart(){
     if(!eligible())return '';
-    const j=mile(),x0=G.s,max=Math.min(G.total-G.s,160),end=G.total;
+    const j=mile(),x0=G.s,sign=G.reverse?-1:1,max=Math.min(G.reverse?G.s:G.total-G.s,160),end=G.total;
     const entries=[],add=(x,word,col)=>{
-      if(x<x0-2||x>end)return;
-      entries.push({x,word,col})
+      const ahead=(x-x0)*sign;
+      if(ahead< -2||x<0||x>end)return;
+      entries.push({x,word,col,ahead})
     };
-    for(const l of j.lane)add(l.s,(l.wide?'':l.edge>0?'右':'左')+paths[l.kind].title,'#84cef2');
+    for(const l of j.lane)add(G.reverse?l.end:l.s,(l.wide?'':l.edge>0?'右':'左')+paths[l.kind].title,'#84cef2');
+    terrain(j,(at,title,tip,tag,color)=>add(at,tag==='检'?title+' ≤26':title,color));
     for(const h of G.hazards)if(!h.fork)add(h.s,(h.x<0?'左轮':'右轮')+'有坑','#f4bf7e');
-    for(const c of j.calls)if(c.state>=0&&c.state<3)add(c.state?c.to:c.s,c.state?'慢投邮袋':(c.side<0?'左':'右')+'侧邮袋','#92ebc6');
+    for(const c of j.calls)if(c.state>=0&&c.state!==3)add(c.state?c.to:c.s,c.supply?(c.side<0?'左':'右')+'侧补给箱':c.state?'抛进橙圈':(c.side<0?'左':'右')+'侧邮袋',c.supply?'#86d9ff':'#92ebc6');
     for(const b of j.boxes)if(!b.hit)add(b.s,'滚桶从'+(b.side<0?'左':'右')+'来','#ff9b72');
     for(const r of j.pumps)if(!r.used)add(r.s,'保养点','#64d7f6');
     for(const v of G.travel?.stops||[])add(v.s,v.name,'#99ddbb');
     if(carLink.road)for(const m of roomSim.jobs)if(!m[2])add(m[0],'盖戳 32 以内','#f4be53');
-    add(G.total,'黄线签收','#ffe478');entries.sort((a,b)=>a.x-b.x);
-    const info=entries.slice(0,3).map(e=>'<div class="logStop"><b style="color:'+e.col+'">'+e.word+'</b><small>'+Math.max(0,Math.ceil(e.x-G.s))+' m</small></div>').join('');
+    if(G.reverse)add(0,'倒车 · 起点','#ffe478');else add(G.total,'黄线签收','#ffe478');
+    entries.sort((a,b)=>a.ahead-b.ahead);
+    const info=entries.slice(0,3).map(e=>'<div class="logStop"><b style="color:'+e.col+'">'+e.word+'</b><small>'+Math.max(0,Math.ceil(e.ahead))+' m</small></div>').join('');
     const wheels=[0,1,2,3].map(i=>'<em style="color:'+(j.rubber[i]<66?'#ff9d7e':'#99e6c9')+'">'+tireNames[i]+' '+Math.round(j.rubber[i])+'%</em>').join('');
     const pts=[],a=road.pose(G.s);
     for(let d=0;d<=max;d+=4){
-       const p=road.pose(G.s+d),offset=(p.x-a.x)*Math.cos(a.yaw)-(p.z-a.z)*Math.sin(a.yaw);
+       const p=road.pose(G.s+sign*d),offset=(p.x-a.x)*Math.cos(a.yaw)-(p.z-a.z)*Math.sin(a.yaw);
        pts.push((5+d*.77).toFixed(2)+','+(31+clamp(offset*.53,-25,24)).toFixed(2))
     }
     const track=pts.join(' ');
@@ -460,15 +521,20 @@ const nightMiles=(()=>{
    }
    const c=current();
    if(c){
-      if(!c.state)add(c.s,(c.side<0?'左':'右')+'侧捎信','靠近绿台，伸手抓邮袋　·　R 看它','信','#63e5bf');
-      else if(c.state===2)add(c.to,'橙色邮台','降至 26 km/h 以内投递　+¥22','投','#ffc05c')
+      if(!c.state&&c.supply)add(c.s,(c.side<0?'左':'右')+'侧补给箱','R 看蓝箱　·　E 拉进来补胶带和工具','补','#86d9ff');
+      else if(!c.state)add(c.s,(c.side<0?'左':'右')+'侧捎信','靠近绿台，R 看邮袋，E 拉进车','信','#63e5bf');
+      else if(c.state===2)add(c.to,'橙色邮台','R 看圈，F 抛件　·　成功 +¥22 起','投','#ffc05c')
    }
    for(const b of j.boxes)if(!b.hit)add(b.s,(b.side<0?'左':'右')+'边有滚桶','收油让它滚过，或绕开','险','#ff9875');
    for(const p of j.pumps)if(!p.used)add(p.s,'免费保养点','蓝线内刹停　·　E 整备并补工具','修','#84d9ff');
-   for(const l of j.lane)if(G.s<l.s-2)add(l.s,(l.wide?'':l.edge<0?'左侧':'右侧')+safeLabel(l.kind),paths[l.kind].tip,'路','#94d5ff');
-   for(const h of G.hazards)if(!h.fork&&h.s-G.s>1)add(h.s,(h.x<0?'左':'右')+'侧有坑','减速或让两轮跨过坑','坑','#fdc574');
    const d=G.reverse?-1:1,a=road.pose(G.s).yaw;
-   for(let s=10;s<=Math.min(maximum,75)&&G.s+d*s<G.total-9;s+=5){
+   terrain(j,add);
+   for(const l of j.lane){
+      const at=G.reverse?l.end:l.s;
+      if((at-G.s)*d>2)add(at,(l.wide?'':l.edge<0?'左侧':'右侧')+safeLabel(l.kind),paths[l.kind].tip,'路','#94d5ff')
+   }
+   for(const h of G.hazards)if(!h.fork&&(h.s-G.s)*d>1)add(h.s,(h.x<0?'左':'右')+'侧有坑','减速或让两轮跨过坑','坑','#fdc574');
+   for(let s=10;s<=Math.min(maximum,75)&&G.s+d*s>=0&&G.s+d*s<G.total-9;s+=5){
       const angle=road.pose(G.s+d*s).yaw-a;
       if(Math.abs(angle)>.245){add(G.s+d*s,angle>0?'前方左弯':'前方右弯','入弯前收油，出弯再加速','弯','#c6d9ff');break}
    }
@@ -477,10 +543,12 @@ const nightMiles=(()=>{
  function key(code){
    if(!eligible()||G.fall||crew[seat].loose)return false;
    const online=carLink.live;
+   if(online&&G.shift?.linked&&weatherFront.key(G.shift,code))return true;
    if(code==='KeyE'&&pump()&&G.speed<.05&&!hands.some(h=>h?.o)){
      if(online)roomSim.action('fixTire');else patch();return true
    }
-   const target=focus();
+    if(dropRing.key(code))return true;
+    const target=focus();
    if(code==='KeyR'&&target&&!lineup.members().some(c=>c.loose&&c.air)){
      aimAt(target.p);freeView.clearEdge();if(online)roomSim.action('pingAim');tip('E 拿稳，或点鼠标抓住后下滚回收');return true
    }
@@ -501,20 +569,24 @@ const nightMiles=(()=>{
    const n=preview(side?115:42);
    const color=w<54?'#ff9770':w<76?'#f9bf57':'#91ecc7';
    const kind=paths[j.kind]||paths[0];
-   const human=j.alert&&j.alert[3]>t&&lineup.has(j.alert[2]);
+   const human=j.alert&&j.alert[3]>t&&lineup.has(j.alert[2])&&(online()||!G.radio||G.radio.until<=t);
    const closed=duo||innerWidth<840;
    let focus='',key='',small='',ink='#ffcd62';
    if(j.tipTo>t){focus=j.tip;key='信'}
-   else if(c?.state===1){focus='抓住了！滚轮向下，把邮袋拉进车';key='拉'}
+   else if(c?.state===1){focus='抓住了！滚轮向下，把'+(c.supply?'补给箱':'邮袋')+'拉进车';key='拉'}
    else if(near){focus=G.speed>.05?'蓝线内停车，免费换胎':'E　全车整备，补一份工具';key='修';ink='#82dafe'}
    else if(n&&n.tag!=='弯'&&(!['坑','路'].includes(n.tag)||side||n.dist<29)){
      focus=n.title+'　'+(n.dist>1?n.dist+' m':'就在这里');small=n.tip;key=n.tag;ink=n.color
    }else if(j.kind){focus=kind.tip;key='路'}
    else if(heat>68){focus='刹车发热，松油门让它散热';key='热';ink='#ff9770'}
    else if(w<55){focus=tireNames[j.rubber.indexOf(Math.min(...j.rubber))]+'磨损　·　停车后 Tab 检修';key='修'}
-   else if(c?.state===2){focus='送到橙色邮台　'+Math.max(0,Math.ceil(c.to-G.s))+' m';key='投'}
-   if(human&&j.alert[2]!==seat){focus=names[j.alert[2]]+'　'+calls[j.alert[0]]+'　'+Math.max(0,Math.ceil(j.alert[1]-G.s))+' m';key='报';small='同伴报路';ink='#a6f0c4'}
-   const badge=j.kind?kind.title:'干燥';
+   else if(c?.state===2){focus='瞄准橙色邮圈　'+Math.max(0,Math.ceil(c.to-G.s))+' m';key='投'}
+   if(human&&j.alert[2]!==seat){focus=names[j.alert[2]]+'　'+calls[j.alert[0]]+'　'+Math.max(0,Math.ceil((j.alert[1]-G.s)*(G.reverse?-1:1)))+' m';key='报';small=G.reverse?'同伴报路 · 倒车方向':'同伴报路';ink='#a6f0c4'}
+   const liveJob=dropRing.nudge()||runSheet.nudge();
+   if(liveJob&&j.tipTo<=t&&!G.fall&&!G.edge.level&&!crew.some(c=>c.air&&c.loose)&&!near&&!(human&&j.alert[2]!==seat)){
+      [key,focus,small,ink]=liveJob
+   }
+   const badge=j.kind?kind.title:weatherFront.label()||'干燥';
    const html='<div class="axleStatus"><b>'+badge+'</b><span style="color:'+color+'">胎 '+w+'%</span><em>刹车 '+(heat>68?'烫':heat>40?'热':'稳')+'</em>'+(closed?'':'<i>'+j.load+' kg</i>')+'</div>'+
     (focus?'<div class="tripNudge" style="--ink:'+ink+'"><i>'+key+'</i><div><b>'+focus+'</b>'+(small?'<small>'+small+'</small>':'')+'</div></div>':'');
    if(panel._old!==html){panel._old=html;panel.innerHTML=html}
@@ -526,33 +598,38 @@ const nightMiles=(()=>{
    const j=mile();if(!j)return '';
    return '胎 '+Math.round(Math.min(...j.rubber))+'%　·　'+j.kits+' 份工具'
  }
- function swap(n){
-   const j=mile();if(!j)return;
-   for(const c of j.calls)for(const attr of ['by','help'])if(c[attr]===n)c[attr]=0;else if(c[attr]===0)c[attr]=n
+ function swap(n,other=0){
+   const j=mile();if(!j||n===other)return;
+   const moved=i=>i===n?other:i===other?n:i;
+   if(j.alert){j.alert[2]=moved(j.alert[2]);j.notify=1+j.alert[2]}
+   if(G.speaker!=null)G.speaker=moved(G.speaker);
+   if(G.radio&&moved(G.radio.i)!==G.radio.i)G.radio={...G.radio,i:moved(G.radio.i)};
+   for(const c of j.calls){c.by=moved(c.by);c.help=moved(c.help)}
  }
  // 网络传递状态，不传入可执行文本。地图及静态模型均由双方独立按同一种子生成。
  const vector=v=>[v.x,v.y,v.z].map(n=>Math.round(n*1000)/1000);
  function wire(){
     const j=mile();if(!carLink.road||!j)return [];
     return [[...j.rubber,j.heat,j.kits,j.kind,j.total,j.notify,j.mark,j.load,j.pitch,j.roll,j.vib].map(n=>Math.round(n*1000)/1000),
-      j.calls.map(c=>[c.state,c.by,c.help]),j.pumps.map(p=>p.used),j.boxes.map(b=>[b.hit,b.start]),j.token?.call.state===1?vector(j.token.p):[],j.flash||[],j.alert||[]]
+      j.calls.map(c=>[c.state,c.by,c.help]),j.pumps.map(p=>p.used),j.boxes.map(b=>[b.hit,b.start]),[1,4,5].includes(j.token?.call.state)?vector(j.token.p):[],j.flash||[],j.alert||[],fleetBill.pack()]
  }
  function read(x,validOnly){
     const j=mile();if(!Array.isArray(x))return false;
     if(!carLink.road)return !x.length;
-    if(!j||x.length!==7)return false;
+    if(!j||x.length!==8||!fleetBill.receive(x[7],true))return false;
     const list=(a,n)=>Array.isArray(a)&&a.length===n,nums=(a,n)=>list(a,n)&&a.every(n=>Number.isFinite(n)&&Math.abs(n)<1e6);
-    if(!nums(x[0],14)||!Number.isInteger(x[0][6])||!paths[x[0][6]]||!list(x[1],j.calls.length)||!x[1].every(a=>nums(a,3))||
+    if(!nums(x[0],14)||!Number.isInteger(x[0][6])||!paths[x[0][6]]||!list(x[1],j.calls.length)||!x[1].every(a=>nums(a,3)&&a.every(Number.isInteger)&&a[0]>=-1&&a[0]<=5&&a.slice(1).every(k=>k>=-1&&k<5))||
       !nums(x[2],j.pumps.length)||!list(x[3],j.boxes.length)||!x[3].every(a=>nums(a,2))||
       !(nums(x[4],0)||nums(x[4],3))||!(nums(x[5],0)||nums(x[5],3))||!(nums(x[6],0)||nums(x[6],4)&&Number.isInteger(x[6][0])&&calls[x[6][0]]))return false;
     if(validOnly)return true;
+    fleetBill.receive(x[7],false);
     j.rubber=x[0].slice(0,4);j.alert=x[6].length?x[6]:null;
     [j.heat,j.kits,j.kind,j.total,j.notify,j.mark,j.load,j.pitch,j.roll,j.vib]=x[0].slice(4);
     j.calls.forEach((c,i)=>{[c.state,c.by,c.help]=x[1][i]});j.pumps.forEach((p,i)=>p.used=x[2][i]);j.boxes.forEach((b,i)=>{[b.hit,b.start]=x[3][i]});
-    const c=current();if(x[4].length&&c?.state===1){const o=bag(j,c);o.p.set(...x[4])}
+    const c=current();if(x[4].length&&c&&[1,4,5].includes(c.state)){const o=bag(j,c);o.dead=false;o.p.set(...x[4])}
     if(x[5].length&&j.lastFlash!==x[5][0]){
        j.lastFlash=x[5][0];const [,text,i]=x[5],name=names[i]||'同伴';
-       tip([name+'在免费保养点补好了车',name+'捎到了路边信袋','邮袋送达　+'+j.total+' 元（累计）',name+'刚给车补好了胎','滚桶撞上车了，注意车况','没有补胎工具了，留意保养点','先停稳再检修','无需检修，先留着补胎工具'][text]||'收到')
+       tip([name+'在免费保养点补好了车',name+'捎到了路边信袋',name+'投中了　+'+j.total+' 元（累计）',name+'刚给车补好了胎','滚桶撞上车了，注意车况','没有补胎工具了，留意保养点','先停稳再检修','无需检修，先留着补胎工具',name+'投偏了，R 找邮袋再捡回来！',name+'拉回补给箱，胶带和工具已补充'][text]||'收到')
     }
     return true
  }

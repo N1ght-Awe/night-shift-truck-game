@@ -79,7 +79,7 @@ const lineup=(()=>{
  function strip(){
    return slots.map((i,k)=>{
       const c=crew[i],help=c.loose,radio=G.speaker===i&&t<G.spokeUntil;
-      return '<div class="seat '+(i===seat?'on ':'')+(help?'sos ':'')+(radio?'speaking':'')+'" style="--seat:'+css(i)+'"><span>'+(k+1)+'</span>'+avatar(i)+'<strong>'+(help?'救我':names[i])+'</strong>'+(!i&&!c.walking?'<i class="pilotBadge">'+icon('wheel')+'</i>':'')+'</div>'
+      return '<div class="seat '+(i===seat?'on ':'')+(help?'sos ':'')+(radio?'speaking':'')+'" style="--seat:'+css(i)+'"><span>'+(k+1)+'</span>'+avatar(i)+'<strong>'+(help?'救我':names[i])+'</strong>'+(!i&&!c.walking?'<i class="pilotBadge">'+icon('wheel')+'</i>':'')+nightContract.flag(i)+'</div>'
    }).join('')
  }
  function open(){

@@ -392,6 +392,7 @@ const roomSim=(()=>{
    menuOpen=false;L.panel.hidden=true;keys={};if(pressLock)lock()
  }
  function menu(a){
+   if(a.startsWith('work-')){resume();fleetBill.send(a);return}
    if(a==='roll'){softGrip.changeMode();openMenu();return}
    resume(a!=='depart');
    if(a==='pass')send('offer');

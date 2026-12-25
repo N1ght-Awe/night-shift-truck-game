@@ -1,0 +1,106 @@
+/* 行车簿沿用邮局的票纸、路牌蓝和印泥色。正文独立滚动，让确认键始终在屏内。 */
+#postCover #posterStack.more .posterRow{font-size:1.055em;height:2.06em}
+#shiftDesk{
+  --stamp:#a33423;--sea:#105854;--navy:#182942;--parchment:#fff2cf;
+  width:min(92vw,57em);height:min(88vh,43em);max-width:96vw;max-height:94vh;
+  margin:auto;padding:0;background:var(--parchment);color:#342832;overflow:hidden;
+  border:2px solid #1a2339;border-radius:.65em;box-shadow:0 .23em #bd713a,0 .42em #211b2a,0 2em 7em #061127a8;
+  font:700 clamp(13px,1.83vh,21px)/1.48 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  pointer-events:auto;text-align:left;text-shadow:none;user-select:none
+}
+#shiftDesk[open]{display:flex;flex-direction:column;animation:paperDown .21s ease-out}
+#shiftDesk::backdrop{background:#081229c9;backdrop-filter:blur(4px)}
+#shiftDesk :is(header,footer,nav){display:flex;align-items:center;gap:.72em;flex-shrink:0}
+#shiftDesk header{padding:.9em 1.45em 1.24em;background:var(--navy);position:relative;color:#fff1ce}
+#shiftDesk header:after{content:"";position:absolute;inset:auto 0 0;height:.41em;background:var(--poststripe,repeating-linear-gradient(-55deg,#b93425 0 1em,#ffe9b7 1em 2em,#28537a 2em 3em,#ffe9b7 3em 4em))}
+#shiftDesk .postWing{color:#ffd25a;width:4.36em;height:2.7em;rotate:-10deg}
+#shiftDesk header small{color:#9ce5d8;letter-spacing:.13em}
+#shiftDesk h2{color:inherit;font-size:1.6em;line-height:1.25;font-weight:950;margin:0}
+#shiftDesk strong{margin-left:auto;font-size:1.12em;color:#ffda74;white-space:nowrap}
+#shiftDesk button,#menu button.shiftEntry,#modal .plBill button.shiftEntry{
+  display:inline-flex;align-items:center;justify-content:center;gap:.36em;min-width:0;margin:0;
+  background:#fff8e4;color:#352835;border:1px solid #bc965f;border-radius:.38em;
+  box-shadow:0 .14em #c9a77b;font:inherit;line-height:1.37;padding:.54em .84em;
+  cursor:pointer;text-shadow:none;white-space:normal;position:relative;transition:translate .12s
+}
+#shiftDesk header button{background:#405473;color:#fff5d3;box-shadow:none;border:0;font-size:1.5em;padding:.08em .48em}
+#shiftDesk button[aria-pressed=true]{color:#ffefbf;border-color:#0d3f44;background:var(--sea);box-shadow:0 .16em #103746}
+#shiftDesk button:is(:hover,:focus-visible),#menu button.shiftEntry:hover,#modal .plBill button.shiftEntry:hover{outline:.13em solid #df6b2a;outline-offset:1px;translate:0 -.085em;filter:none}
+#shiftDesk button:active{translate:0 .12em}
+#shiftDesk nav{padding:.77em 1.47em;background:#f1d9aa;gap:.49em;border-bottom:1px dashed #bb915e}
+#shiftDesk nav button{flex:1;padding:.41em}
+#shiftDesk .deskBody{padding:1.12em 1.51em;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-color:#bd8452 #f5e2ba}
+#shiftDesk .climateRow,#shiftDesk .dispatchCards{display:grid;gap:.77em;grid-template-columns:repeat(auto-fit,minmax(8.55em,1fr));margin-bottom:.86em}
+#shiftDesk .dispatchCards{grid-template-columns:repeat(3,1fr)}
+#shiftDesk .deskBody button{flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:.3em;padding:.75em .84em}
+#shiftDesk .climateRow button{align-items:center;padding:.49em;gap:.14em}
+#shiftDesk .deskBody :is(button,p) small{font-size:.86em;font-weight:650;opacity:.88}
+#shiftDesk button b{font-weight:900;display:flex;gap:.45em;align-items:center}
+#shiftDesk button i{font:900 italic 1.05em Arial;color:var(--stamp);border-bottom:.12em solid currentColor}
+#shiftDesk button[aria-pressed=true] i{color:#ffd36f}
+#shiftDesk button em{display:block;margin-top:auto;border-top:1px dashed #ad845c80;padding-top:.32em;width:100%;font-size:.93em;color:var(--stamp);font-style:normal}
+#shiftDesk button[aria-pressed=true] em{color:#ffd466;border-top-color:#fff2bf6e}
+#shiftDesk .dispatchCards button[aria-pressed=true]:after{content:"✓";position:absolute;right:.62em;bottom:.55em;color:#ffdd6a;font-size:1.23em}
+#shiftDesk button svg,#modal .plBill button.shiftEntry svg,#menu .shiftEntry svg{width:1.39em;height:1.39em;flex:none}
+#shiftDesk .manifestNote{margin:.85em 0 0;border-left:.32em solid var(--stamp);color:#6c422e;padding-left:.75em;font-size:.9em}
+#shiftDesk .testPlan h4{color:var(--stamp);margin:1.45em 0 .55em}
+#shiftDesk .testPlan>button{margin:.24em .46em .42em 0}
+#shiftDesk .testPlan input{width:7.5em;background:#fff9e9;border:1px solid #996240;border-radius:.38em;padding:.51em;color:#172440;font:inherit;user-select:text}
+#shiftDesk footer{background:#f3dcaf;padding:.74em 1.5em;border-top:1px dashed #b88a54;justify-content:space-between;color:#5d372c}
+#shiftDesk footer button{background:#ffbf46;box-shadow:0 .18em #80391e;border-color:#793220;font-weight:950;flex-shrink:0}
+#menu button.shiftEntry,#modal .plBill button.shiftEntry{font-size:.9em;background:#1b5259;color:#ffedc6;border-color:#0f4050;box-shadow:0 .16em #18273e;line-height:1.3}
+#menu button.shiftEntry{width:100%;margin:.2em 0 .58em;justify-content:flex-start}
+#menu .shiftEntry b{margin-right:auto}
+#modal .plBill>footer{flex-wrap:wrap;gap:.43em}
+#modal .plBill button.shiftEntry{padding:.42em .72em}
+#menu .manifest:has(.shiftEntry) .items{max-height:min(41vh,23em);overflow:auto}
+body[data-trial-wallet="yes"]:after{content:"试车场　进度不保存";position:fixed;top:.44em;left:50%;translate:-50% 0;pointer-events:none;z-index:190;color:#ffdc78;background:#342039ed;padding:.38em 1em;border-radius:.32em;font:bold clamp(11px,1.37vh,16px) "Microsoft YaHei UI",sans-serif}
+#quickBook .wayList{display:grid;gap:.45em}
+#quickBook .wayPlan{display:flex;justify-content:space-between;gap:.65em;align-items:center;color:#ffde89;flex-wrap:wrap;padding:.42em 0}
+#quickBook .wayParcel{display:flex;align-items:center;border-bottom:1px dashed #7089a883;gap:.66em;padding:.25em 0 .56em}
+#quickBook .wayParcel>div{flex:1}
+#quickBook .wayParcel .parcelThumb{display:block;width:3.24em;height:3.12em;object-fit:contain;border-radius:.38em;background:#ffe6ae}
+#quickBook .wayList small{display:block;color:#b4cbe4;font-size:.86em;line-height:1.52}
+#quickBook .wayList button{padding:.45em .66em;justify-content:flex-start;margin:0}
+#quickBook .wayList button.quickGold{background:#ffcf5e;color:#172740}
+#quickBook .wayList button.quickGold svg{color:#793328}
+#quickBook .billChallenge{padding:.8em 1em;border:1px solid #4d7085;border-radius:.46em;background:#0d2138;margin-bottom:.28em}
+#quickBook .billChallenge>b{color:#9aefd4}
+#quickBook .billChallenge p{line-height:1.55;margin:.32em 0 .5em}
+#quickBook .billChallenge>div{display:flex;flex-wrap:wrap;gap:.47em}
+#quickBook .billChallenge button{flex:1 1 10.4em}
+#play #crew .seat .inspecting{position:absolute;bottom:100%;left:50%;translate:-50% -.22em;font-size:.85em;font-style:normal;white-space:nowrap;background:#ffe08b;color:#352031;padding:.27em .56em;border-radius:.38em}
+.wayEarnings,.wayStories,.shiftMail{font-size:.96em;margin:.58em 0 .29em;text-align:left;line-height:1.49}
+.wayEarnings{background:#d4e6c6;color:#164940;padding:.42em .68em;border-radius:.31em}
+#menu .wayEarnings small{color:#295347;display:block}
+#shiftDesk .shiftMail{border:1px solid #caa574;border-radius:.32em;background:#fff9e6;padding:.79em 1em}
+.wayStories summary,.shiftMail summary{cursor:pointer;color:#8b381f;font-weight:900}
+.customerLine{display:flex;flex-direction:column;gap:.19em;border-top:1px dashed #b48256a1;margin-top:.59em;padding-top:.44em;color:#483433}
+.customerLine strong,#shiftDesk .customerLine strong{font-size:.95em;color:#724432;margin:0}
+.customerLine i{color:#b4531e;font-style:normal;letter-spacing:.06em}
+.customerLine small,#menu .customerLine small{color:#855234;font-size:.91em}
+#roomGlass .roomBill{padding:.52em .7em;border:1px dashed #5d7f9f;border-radius:.42em;color:#ffdd90;margin:.59em 0 .68em;line-height:1.6}
+#roomGlass .roomBill div{display:flex;gap:.39em;flex-wrap:wrap;margin:.3em 0}
+#roomGlass .roomBill span{color:#c5f8e1;background:#1b4b54;padding:.1em .46em;border-radius:.29em;font-size:.93em}
+#roomGlass .roomBill span.damaged{color:#ffdb8b;background:#85382c}
+#roomGlass .roomBill span.gone{color:#e9c5b9;background:#5e3542;text-decoration:line-through}
+#roomGlass .roomBill small{display:block;color:#c7d6ee}
+#menu .result:has(.wayStories) .sheet{max-height:43vh;overflow:auto}
+#puppyMsg{position:fixed;z-index:24;pointer-events:none;top:15.7vh;left:50%;translate:-50% 0;padding:.54em 1em;max-width:68vw;border-radius:.44em;border:1px solid #f8cb87a6;border-left:.32em solid #ff8757;color:#ffebb9;text-align:center;background:#182337ed;font:800 clamp(12px,1.84vh,22px)/1.42 "Microsoft YaHei UI",sans-serif;box-shadow:0 .24em .5em #11172e50}
+#puppyMsg[hidden],body:is(.home,.checking) #puppyMsg,body:has(#quickBook:not([hidden])) #puppyMsg{display:none}
+@media(max-aspect-ratio:6/5),(max-width:720px){
+ #shiftDesk{width:95vw;height:91vh;font-size:clamp(12px,1.85vw,15px)}
+ #shiftDesk .dispatchCards{grid-template-columns:repeat(2,1fr)}
+ #shiftDesk header,#shiftDesk nav,#shiftDesk footer,#shiftDesk .deskBody{padding:.81em}
+ #shiftDesk header .postWing{display:none}
+ #quickBook .quickNav:has([data-quick="page3"]) button svg{display:none}
+ #quickBook .quickNav:has([data-quick="page3"]) button{padding:.47em .2em}
+ #quickBook .wayParcel{gap:.32em;flex-wrap:wrap}
+}
+@media(max-height:580px){
+ #shiftDesk{font-size:12px;height:93vh}
+ #shiftDesk header,#shiftDesk nav,#shiftDesk footer{padding:.43em 1em}
+ #shiftDesk header small{display:none}
+ #shiftDesk h2{font-size:1.31em}
+ #menu .manifest:has(.shiftEntry) .items{max-height:33vh}
+}

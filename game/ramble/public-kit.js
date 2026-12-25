@@ -33,7 +33,7 @@ const sharedKit=(()=>{
  }
  function carry(a,b){
    for(const attr of ['tool','auditTool']) [crew[a][attr],crew[b][attr]]=[crew[b][attr],crew[a][attr]];
-   if(!a||!b)nightMiles.swap(b===0?a:b);
+   nightMiles.swap(a,b);
    for(const k of ['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft','ShiftLeft','ShiftRight','Space'])keys[k]=false
  }
  function swap(n){

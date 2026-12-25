@@ -163,7 +163,7 @@ const carLink=(()=>{
      let val=(a==='host'?$('lanAddr'):$('lanCode')).value.trim();
      if(a==='join'){
        val=val.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'').replace(/。/g,'.');
-       if(val.startsWith('NC3-')){longLink.choose(false);$('wireInput').value=val;return}
+       if(/^NC[0-9]+-/.test(val)){longLink.choose(false);$('wireInput').value=val;return}
        const t=val.match(/(?:^|[^0-9])((?:\d{1,3}\.){3}\d{1,3}:\d{1,5}#\d{8})(?:$|[^0-9])/);
        if(!t){status('局域网口令格式应为 地址:端口#八位数字。异地请点上方「填写邀请」。');return}
        lastTicket=val=t[1];

@@ -19,7 +19,8 @@ const promenadeHud=(()=>{
    const a=id===s.player?s:s.other,tag=pane===ui.right?ui.main:ui.second;
    const c=crew[id],y=id===s.player?yaw:a.yaw;
    let point,which,color;
-   if(h&&target.kind!=='crew'){
+   if(h&&target.courierBox){point=courtyard.goal(s,id);which='小院门垫';color='#ffbf51'}
+   else if(h&&target.kind!=='crew'){
       point=target.task?streetGames.goal(s,target):promenade.approach(s,c);which=target.task?s.q.fair.place:point===s.tail?'车尾':'绕到车尾';color=target.task?'#97ffdf':'#ffdf79'
    }else if(a.trace&&a.traceUntil>t&&!a.trace.hidden&&!a.trace.packed&&!a.trace.flight&&!a.trace.dead){
       point=a.trace.p;which=a.trace.stall!=null?W.title(a.trace.stall):a.visit;color='#99ffec'
@@ -45,7 +46,9 @@ const promenadeHud=(()=>{
     dot.style.setProperty('--pressure',Math.round((h?.force||0)*100)+'%');
     marker(s,pane,id,h,target,o);
     const lamps=lanterns.guide(s,id);
-    if(incoming){
+    if(target?.courierBox){
+       title='小院的鞋盒';action=key(use,h?'放下':'抱住');detail=h?'进红灯笼院，走到门垫前再放。':'收件人要求当面放好。'
+    }else if(incoming){
        title=names[s.volley.by]+'扔来'+W.title(s.volley.o.stall)+'！';action=key(use,'空接');detail='往旁边走也能躲开'
     }else if(mark&&mark.p.distanceTo(crew[id].p.clone().add(V(0,.83,0)))>7.951){
        title=W.title(mark.stall);action='走近再拿';detail='往前走到 8 m 内，按 '+use+' 拿起'

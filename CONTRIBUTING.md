@@ -9,12 +9,21 @@
 | 人数、换驾驶、公共工具 | `game/ramble/lineup.js`、`free-roster.cjs`、`shared-tools.cjs`、`public-kit.js`、`small-team.cjs` |
 | 手册、操作提示和画面 | `game/ramble/shortcuts.js`、`art.js`、`art.css`、`free-roster.css`、`dialogue.cjs` |
 | 货站、中途站、路上订单 | `game/dispatch/` 和 `game/ramble/` 下的 `bazaar.js`、`routes.js`、`promenade.js`、`warehouse.js` |
+| 单件成色、补封、车库和委托 | `game/ramble/shift.cjs`、`run-sheet.js`、`shift-desk.js`、`night-contract.js`、`shift.css` |
+| 抛投、小院、手势和灯线 | `game/ramble/drop-ring.js`、`courtyard.js`、`shift-art.js`、`weather-front.js` |
+| 联机货损、接线、动作与账单 | `game/ramble/fleet-bill.js`、`night-miles.js`、`shift.cjs` |
 | 房间、对端同步和异地连接 | `game/ramble/car-link.js`、`room-sim.js`、`long-link.js`、`link.cjs` 和 `windows/Room*.cs` |
 | Windows 窗口和内嵌页面 | `build.py`、`windows/Program.cs`、`windows/GameWindow.cs` |
 
 ## 从源码到页面
 
-`game/ramble/build.cjs` 是当前游戏的组装入口。`base.cjs` 读入核心脚本，随后各个 `.cjs` 模块按序接入功能。部分接入点依赖上游源码的精确文字和换行。改早期函数时，在这些模块中一并查找相关的替换片段。`game/ramble/free-roster.cjs` 接入了最新的人数、路况和工具改动。
+`game/ramble/build.cjs` 是当前游戏的组装入口。`base.cjs` 读入核心脚本，随后各个 `.cjs` 模块按序接入功能。部分接入点依赖上游源码的精确文字和换行。改早期函数时，在这些模块中一并查找相关的替换片段。`free-roster.cjs` 接入人数、路况和工具改动，`shift.cjs` 在其后连接发车簿、行车物理和房间协议。
+
+## 送件和账单
+
+- 新的货物记录在出发时和中途站付款时建立。记录跟随原来的货物对象，签收时核对是否仍在车斗。路边邮袋的奖励由 `nightMiles` 累计，长线随中途站入账，直达和联机各有独立的结算入口。
+- 投递从世界坐标计算，只有房主或本机模拟可以判中。邮袋状态 0 在台上、1 牵引、2 待投、3 已完成、4 飞行、5 落地，−1 表示错过。补给箱拉上车后直接进入状态 3。
+- 联机只将数字、下标与枚举写进新快照。`fleetBill` 负责检查并恢复货物、维修和投掷动作。修改网络结构时记得核对异地和局域网两个版本号。
 
 `node game/ramble/build.cjs --inspect-assembly` 可把组装后的可读代码放到 `qa/assembled.txt`，用于定位最终执行的函数。修改请落在源文件。`bin/`、组装后的 HTML、校验输出、玩家存档和录屏不会进版本库。
 
