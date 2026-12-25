@@ -19,9 +19,9 @@ const postArt=(()=>{
  ];
  let group=0,idx=0,stage=null,jobPrev='';
  function mainList(){
-  const entry=['yard','van','出车跑商','下车选货，自己装车开往'+stations[(meta.leg+1)%4]];
+  const entry=['yard','van','出车跑商','去'+stations[(meta.leg+1)%4]+'送货，装车时按 Tab 挑委托、换车'];
   const first=['school','hand',schoolTrip.ready?'重温第一单':'新手第一单','跟着橘站长学装车、开车和签收'];
-  return [entry,['lan-room','group','同车联机','2 至 5 台电脑，合作送一趟盖章专线'],first,['arcade','star','玩点别的','验货、赶集、橡皮手和山崖试驾']]
+  return [entry,['lan-room','group','同车联机','2 至 5 台电脑，合作送一趟盖章专线'],first,['arcade','star','玩点别的','直接试试抛件接力、进院躲狗、赶集和山崖试驾']]
  }
  icons.group='<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 7m1 2q5 0 5 6"/>';
  icons.star='<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>';

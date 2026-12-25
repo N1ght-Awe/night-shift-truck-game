@@ -165,14 +165,15 @@ const weatherFront=(()=>{
     a.pond=h?.ford&&z>=h.lo&&z<=h.hi?1:0;
     if(a.pond)G.speed=Math.max(0,G.speed-dt*(meta.up.tread?.65:1.32));
     a.grade=h?(height(h,z+1.97)-height(h,z-1.97))/3.94:0;
-    if(!a.air){a.y=y;a.v=a.grade*G.speed*(G.reverse?-1:1)}
+    const along=a.grade*G.speed*(G.reverse?-1:1);
+    if(!a.air){a.y=y;a.v=along}
     if(!a.air&&h?.h&&G.speed>12&&G.speed**2*2*h.h*(PI/h.size)**2*Math.cos((z-h.lo)*2*PI/h.size)<-9.81){
        a.air=true;a.departed=z
     }
     if(a.air){
        a.v-=9.81*dt;a.y+=a.v*dt;
-       if(a.y<=y&&a.v<a.grade*G.speed){
-          const speed=G.speed,impact=Math.abs(a.v-a.grade*speed),gap=Math.abs(z-a.departed);
+       if(a.y<=y&&a.v<along){
+          const impact=Math.abs(a.v-along),gap=Math.abs(z-a.departed);
           a.y=y;a.v=0;a.air=false;
           if(gap>1.6){
             jolt(clamp(impact*1.64,1,6.7),G.x<0?-1:1,0);

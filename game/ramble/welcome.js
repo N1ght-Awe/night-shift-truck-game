@@ -58,7 +58,8 @@ const welcome=(()=>{
    if(!panel||pause)return;
    if(s.q)return promenadeHud.hud(s,o,other);
    const n=count(),m=W.pending(s).length;
-   update(cartText,'<div><b>'+icon('coin')+' '+meta.cash+'</b><small>待付　'+money(W.total(s))+'</small></div><i></i>'+key('Tab','对账出发'));
+   const desk=!carLink.active&&!schoolTrip.open();
+   update(cartText,'<div><b>'+icon('coin')+' '+meta.cash+'</b><small>待付　'+money(W.total(s))+'</small></div><i></i>'+key('Tab',desk?'选单与出发':'对账出发'));
    const bays=Array.from({length:8},(_,i)=>'<i class="'+(i<n?'full':'')+'"></i>').join('');
    update(items,icon('box')+' <strong>货物 '+n+'/8</strong><div>'+bays+'</div>'+(m?'<strong>道具 '+m+'</strong>':'')+(n+m?key('⌫','撤一件'):''));
    const h=s.main.find(h=>h?.o&&h.o.stall!=null),ready=h&&W.dock(h.o.p)&&h.o.p.y<3.2&&h.age>=h.reach;
@@ -78,12 +79,12 @@ const welcome=(()=>{
        '<div><strong>'+W.title(i)+(s.stamped===o?' <sup>爪印 +8</sup>':'')+'</strong><small>'+(d?i===6?'一次性耗材':'全队共用 · 永久':money(price(i))+' → '+money(payout(i))+'　差价 '+sig(per))+'</small></div>'+
        '<b>'+money(W.tagPrice(i))+'</b>'+btn('takeoff-'+j,'取下','plRemove')+'</div>'
    }).join('');
-   let action=count()?'确认付款，装车出发':relief?'领免费邮包，出发':s.emptyOK?'确认空车出发':'空车出发，无收入';
+   let action=count()?'确认付款，装车出发':relief?'领免费邮包，出发':s.emptyOK?'确认空车出发':'空车出发，无基础运费';
    const alt=n?'先付道具 ¥'+n+'，去快捷货架':'快捷货架 · 改装 · 验货委托';
    a.innerHTML='<main class="plBill"><header><div><small>山城邮运　/　第 '+pad(meta.leg+1)+' 趟</small><h2>'+G.from+' <span>→</span> '+G.to+'</h2></div>'+btn('yard-resume','×','plClose')+'</header>'+
      '<div class="billBody"><section><div class="billTop"><b>装车清单</b><small>货物 '+count()+'/8　·　道具 '+W.pending(s).length+'</small></div>'+
      '<div class="billList">'+(list||'<div class="plEmpty">'+icon('box')+'<b>车里还没有货</b><p>瞄准摊上的货物按 E，再按 F 传给豆包。<br>也可以自己把货拖到车尾黄线内松手。</p></div>')+'</div>'+
-     '<div class="plEstimate">'+(relief?'资金紧张，车站免费提供一个代送邮包':free?'空车跑完没有收入':('完好卖出 ¥'+sell+'　·　货物差价 '+sig(margin)+(s.stamped?'　另有爪印奖 ¥8':'　另计运费和奖金')))+'</div></section>'+
+     '<div class="plEstimate">'+(relief?'资金紧张，车站免费提供一个代送邮包':free?'空车没有基础运费，路上仍可捎件赚外快':('完好卖出 ¥'+sell+'　·　货物差价 '+sig(margin)+(s.stamped?'　另有爪印奖 ¥8':'　成色小费最高 ¥25')))+'</div></section>'+
      '<aside><h3>本站对账</h3><div>钱包 <b>'+money(meta.cash)+'</b></div><div>进货款 <b>−'+money(cost())+'</b></div><div>随车道具 <b>−'+money(n)+'</b></div><div class="plDue">付完剩余 <b>'+money(remaining)+'</b></div>'+
      '<p>'+(s.emptyOK?'再按回车将空车出发。':(due?'仅收清单内的费用，手里的货不计入。':'可先回摊位挑货。'))+'</p>'+
      btn('settle-go',action+icon('arrow'),'plPay')+

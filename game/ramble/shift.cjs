@@ -55,6 +55,7 @@ module.exports=({insert,sub,patch})=>{
  sub('ui',"let priority=e=>/抛绳圈","let priority=e=>/补封|送进|挣脱|拉出|搭电|修好|投中|抛绳圈");
  sub('team','G.limit+=8;G.team.grace=(G.team.grace||0)+8;','if(!G.shift){G.limit+=8;G.team.grace=(G.team.grace||0)+8;}');
  sub('team','锁紧，急件多 8 秒！','锁紧，这件稳了！');
+ sub('team','if(!j){teamSay(seat,paceBends());return true}',"if(!j){if(runSheet.active())nightMiles.roadCall();else teamSay(seat,paceBends());return true}");
  sub('teamui','锁紧 · +8 秒','锁紧 · 防撞');
  sub('teamui','绑好可防偷 · 急件加 8 秒','绑好可防偷，减轻颠簸');
  sub('post','绑好每单加 8 秒。','护好货物，按成色拿小费。');
