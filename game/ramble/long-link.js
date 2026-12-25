@@ -1,7 +1,7 @@
 // 只在玩家明确生成或接受邀请后创建 WebRTC 数据通道。没有通讯录、服务器注册、音视频或外部脚本。
 // 每个客人各用一份邀请和回执，房主依旧掌管既有游戏逻辑。
 const longLink=(()=>{
- const version='NC3',codec='night-courier-v3',speaker='stun:stun.cloudflare.com:3478';
+ const version='NC4',codec='night-courier-v4',speaker='stun:stun.cloudflare.com:3478';
  const L=()=>carLink,html=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  let account=null,host=false,locked=false,focusPeer=null,input='',ui='',error='',tmp=null;
  let peers=new Map(),closing=false,waiter=0;
@@ -20,7 +20,7 @@ const longLink=(()=>{
    view(create?'给一位朋友发邀请':'收到朋友的邀请了？',
       '<div class="wireSteps">'+['房主发邀请','朋友回传回执','房主粘贴，进房'].map((x,i)=>'<b class="'+(i===(create?0:1)?'hot':'')+'">'+(i+1)+'　'+x+'</b>').join('')+'</div>'+
       (create?'<p>每位朋友用不同的邀请。双方保持此页打开，通过聊天软件互传两段文字。直连不通时可以用自己的中继。</p>':
-         '<label>粘贴朋友发来的邀请<textarea id="wireInput" spellcheck="false" maxlength="24576" placeholder="NC3-I-…">'+html(input)+'</textarea></label>')+
+         '<label>粘贴朋友发来的邀请<textarea id="wireInput" spellcheck="false" maxlength="24576" placeholder="NC4-I-…">'+html(input)+'</textarea></label>')+
       optional()+privacy,button('back',active()?'回到候车室':'返回')+button(create?'offer':'answer',create?'生成邀请　→':'生成回执　→','go'));
    if(!create)$('wireInput')?.focus();
  }
@@ -44,11 +44,12 @@ const longLink=(()=>{
  }
  async function unpack(raw,type,expected){
    const v=raw.normalize('NFKC').replace(/[\s\u200b-\u200f\ufeff]/g,'');
-   if(/(?:\d{1,3}\.){3}\d+:\d+#\d{8}/.test(v))throw Error('这是局域网口令。两个人在不同地方，请让房主选「异地邀请」重新生成 NC3-I 开头的邀请。');
+   if(/(?:\d{1,3}\.){3}\d+:\d+#\d{8}/.test(v))throw Error('这是局域网口令。两个人在不同地方，请让房主选「异地邀请」重新生成 NC4-I 开头的邀请。');
    if(!v)throw Error(type==='I'?'请先粘贴房主发的邀请。':'请先粘贴朋友回传的回执。');
-   const m=v.match(/NC3-([IR])-([NZ])([A-Za-z0-9_-]+)(?:\.|。|$)/);
-   if(!m||m[3].length>19456)throw Error('内容不完整或版本不同。请用同一版游戏，重新复制从 NC3 开头到句点的整段文字。');
-   if(m[1]!==type)throw Error(type==='I'?'这里要粘贴邀请，回执是发给房主的。':'这是房主的邀请。请粘贴朋友发回的 NC3-R 回执。');
+   const m=v.match(/NC4-([IR])-([NZ])([A-Za-z0-9_-]+)(?:\.|。|$)/);
+   if(!m&&/NC\d+-[IR]-/.test(v)&&!v.includes(version+'-'))throw Error('邀请版本不同。双方请打开同一版游戏，由房主重新生成 NC4-I 邀请。');
+   if(!m||m[3].length>19456)throw Error('请重新复制从 NC4 开头到最后一个句点的完整内容。');
+   if(m[1]!==type)throw Error(type==='I'?'这里要粘贴邀请，回执是发给房主的。':'这是房主的邀请。请粘贴朋友发回的 NC4-R 回执。');
    let result;
    try{
      let data=Uint8Array.from(atob(m[3].replaceAll('_','/').replaceAll('-','+')),c=>c.charCodeAt(0));
@@ -190,7 +191,7 @@ const longLink=(()=>{
    view(host?'把邀请发给朋友':'把回执发回给房主',
     '<div class="wireSteps"><b class="hot">① 发邀请</b><b class="'+(host?'':'hot')+'">② 回传回执</b><b>③ 房主确认</b></div>'+
     '<label>我的'+type+'　·　仅供一人使用<div class="wireCopy"><textarea id="wireCopy" readonly spellcheck="false">'+html(p.code)+'</textarea>'+button('copy','复制'+type,'go')+'</div></label>'+
-    (host?'<label>粘贴朋友回传的回执<textarea id="wireReturn" maxlength="24576" spellcheck="false" placeholder="NC3-R-…"></textarea></label>':'<p>发回后在这里等房主粘贴。连上后会自动进入候车室，别关窗口。</p>')+
+    (host?'<label>粘贴朋友回传的回执<textarea id="wireReturn" maxlength="24576" spellcheck="false" placeholder="NC4-R-…"></textarea></label>':'<p>发回后在这里等房主粘贴。连上后会自动进入候车室，别关窗口。</p>')+
     '<p class="wireHint">'+(p.relay?'已取得中继地址，也会尝试直连。':p.outer?'已取得对外连接地址。请在六分钟内完成配对。':'只发现内网候选地址，异地直连可能失败。可以先交换回执，不通再换网络或配置中继。')+'</p>',
     button('cancel',host?'取消本次邀请':'取消加入')+(host?button('connect','确认回执，连接　→','go'):'<small>等房主确认…</small>'));
  }

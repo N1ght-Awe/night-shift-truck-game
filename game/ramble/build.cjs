@@ -25,6 +25,7 @@ require('./link.cjs')(kit);css.push('ramble/link');optional.push('link');
 for(const n of ['routes','fish','fairground','sideline','atlas','relay-shop','promenade'])if(has(n+'.css'))css.push('ramble/'+n);
 require('./art.cjs')(kit);require('./supper.cjs')(kit);require('./portrait.cjs')(kit);css.push('ramble/art');optional.push('art');
 const recast=require('./free-roster.cjs')(kit);css.push('ramble/free-roster');optional.push('free-roster');
+require('./shift.cjs')(kit);css.push('ramble/shift');optional.push('shift');
 const game=names.map(n=>n==='runtime'?parts.map(f=>recast(readSource(f),f)).concat(recast(src[n],n)).join('\n;\n'):recast(src[n],n)).join('\n;\n');
 new Function(game);
 if(process.argv.includes('--inspect-assembly'))fs.writeFileSync(path.resolve(__dirname,'../../qa/assembled.txt'),game);

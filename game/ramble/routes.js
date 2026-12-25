@@ -115,7 +115,7 @@ const routes=(()=>{
      hintEl.className=(close?'here':soon?'close':'')+(duo?' driverSide':'');
      const iconText=s?'停':(G.reverse?'↓':'↑');
      hint='<i>'+iconText+'</i><div><strong>'+a.name+'</strong> <b>'+(s?'靠站区':d+' m')+'</b><small>'+
-       (s?(canPark()?'<kbd>Enter</kbd> 下车逛摊 · 可跳过':G.speed>=.13?'空格刹停 · Enter 下车':'摆正车辆，先救人再靠站'):
+      (s?(canPark()?(G.shift&&s===G.travel.stops[0]&&!s.puppy?.delivered?'<kbd>Enter</kbd> 下车 · 给小院送件':'<kbd>Enter</kbd> 下车逛摊 · 可跳过'):G.speed>=.13?'空格刹停 · Enter 下车':'摆正车辆，先救人再靠站'):
          soon?'在彩线中刹停　·　'+a.offer:'<kbd>F2</kbd> 看地图　'+a.offer)+'</small></div>';
    }else if(G.s<G.total-60)hint='<i>终</i><div><b>'+G.to+'</b><small><kbd>F2</kbd> 地图与委托</small></div>';
    changeAt(hintEl,hint);
@@ -142,12 +142,25 @@ const routes=(()=>{
     else if(mode==='drive'&&pause)pauseGame(false);
     else if(mode!=='drive')showMenu()
  }
- function demo(i,j){
+ function demo(i,j,preview=''){
    close();
    if(mode==='drive')return;
    meta={...fresh(),cash:340,leg:i,up:j>=0&&j<2?{...fresh().up,foam:1}:{foam:2,ring:true,punch:true,pranks:true,camera:true}};
    trial=true;practice=false;setupRoute(seedCode||6751,true);
+   if(preview)G.travel.preview=preview;
    cart=[1,1,1,0,1,1];startRun(false);
+   if(preview==='ring'){
+      const c=G.miles.calls.find(c=>!c.supply);
+      if(c){
+         for(const q of G.miles.calls)if(q.s<c.s)q.state=-1;
+         G.s=c.s-3.1;G.x=c.side*.8;G.ang=G.speed=0;
+         G.travel.spawn=G.travel.peak=G.s;G.thief=true;G.started=false;
+         if(G.team)G.team.highWater=G.s;
+         const o=nightMiles.focus();if(o){aimAt(o.p);freeView.clearEdge()}
+         note('E 把绿台邮袋拉回，再开到橙圈前　·　R 预瞄，F 投出。',6);
+         return
+      }
+   }
    if(j===2){
      G.s=G.travel.scenic-25;G.ang=G.x=G.speed=0;G.travel.peak=G.s;G.thief=true;
      if(G.team)G.team.highWater=G.s;
@@ -158,10 +171,13 @@ const routes=(()=>{
      G.s=stop.s+1.85;G.ang=G.x=G.speed=0;G.travel.peak=G.s;G.thief=G.s>G.total*.48;
      if(G.team)G.team.highWater=G.s;
      G.travel.spawn=G.s;G.started=false;
-     openScreen('stop',stop)
+     openScreen('stop',stop);
+     if(preview==='yard'&&G.bazaar?.yardJob)courtyard.practiceAtGate(G.bazaar)
    }else note('地图试车　·　↑ 给油　靠站刹停按 Enter　F2 看地图',4.4);
  }
  function click(a){
+   if(a==='yard-practice'&&mode==='home'){demo(0,0,'yard');return true}
+   if(a==='ring-practice'&&mode==='home'){demo(0,-1,'ring');return true}
    if(a==='street-play'&&mode==='home'){const n=Math.floor(Math.random()*8);demo(n>>1,n%2);return true}
    if(a==='atlas'){atlasOpen();return true}
    if(!overlay)return false;

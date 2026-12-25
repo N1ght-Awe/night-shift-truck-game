@@ -7,6 +7,8 @@ const postArt=(()=>{
  const stamp=(title,s='05')=>'<aside class="inkSeal"><i>★ '+s+' ★</i><b>'+title+'</b><i>山 城 邮 运</i></aside>';
  const kbd=x=>String(x).replace(/(空格|滚轮|左键|右键|中键|Esc|Tab|Shift|Enter|WASD|(?<![A-Za-z0-9])[A-Z](?![A-Za-z0-9])|↑|←|→|↓)/g,'<kbd>$1</kbd>');
  const club=[
+   ['ring-practice','hand','橙圈抛件','车就停在绿台边。R 找邮袋，E 拉回，开向橙圈'],
+   ['yard-practice','gift','小院送件','从院门旁开始。拖着鞋盒进院，小心吉娃娃！'],
    ['night-tray','bell','夜宵试送','254 米试送，试试护汤或摇橘'],
    ['street-play','shop','中途站赶集','直接下车逛摊，碰一碰运气'],
    ['charter-open','box','谁在箱里嘎？','听箱子，接黄签验货委托'],
@@ -28,7 +30,7 @@ const postArt=(()=>{
  icons.speed='<path d="M3 18a10 10 0 1 1 18 0m-9-4 6-6M6 13l1 1m0-7 2 2m3-4v2"/><circle cx="12" cy="14" r="1.8"/>';
  function list(){return group?[...club,['main','back','返回首页','继续夜班']]:mainList()}
  function row([a,s,label,tip],n){
-  const tag=a==='lan-room'?'2–5 人':a==='school'&&!schoolTrip.ready?'推荐':a==='charter-open'?'委托':a==='night-tray'?'新':'';
+  const tag=a==='lan-room'?'2–5 人':a==='school'&&!schoolTrip.ready?'推荐':a==='charter-open'?'委托':a==='ring-practice'||a==='yard-practice'?'新':'';
   return '<button class="posterRow'+(n===idx?' chosen':'')+'" data-go="'+a+'" data-i="'+n+'" data-tip="'+tip+'">'+brush+'<span>'+icon(s)+'</span><b>'+label+'</b>'+(tag?'<i>'+tag+'</i>':'')+'<em>'+icon('arrow')+'</em></button>'
  }
  function paintRows(){
@@ -84,7 +86,7 @@ const postArt=(()=>{
   const stopList=stops.map(a=>'<em class="'+(a.s<G.s||a.stamped?'done':'')+'" style="left:'+(a.s/total*100).toFixed(1)+'%"></em>').join('');
   return '<div class="destWrap'+(over?' overshot':p||d<35?' arriving':'')+'">'+flag+'<div class="destName"><small>'+(over?'请停车':n?'下一站':'终点')+'</small><b>'+end+'</b></div><strong>'+d+'<i> m</i></strong></div>'+
    '<div class="postMiles"><i style="width:'+progress.toFixed(1)+'%"></i>'+stopList+'<span style="left:'+progress.toFixed(1)+'%"></span></div>'+
-   '<div class="destNote"><span>'+(n?G.to+'　'+Math.ceil(Math.max(0,remain))+' m':G.reverse?'倒挡 · 留意车后':G.cliff?'临崖慢行':'夜班邮路')+'</span>'+(hot?'<b class="'+(G.limit-G.runTime<16?'hot':'')+'">'+clock+'急件 '+Math.ceil(G.limit-G.runTime)+' s</b>':'<b>第 '+pad(meta.leg+1)+' 趟</b>')+'</div>'
+   '<div class="destNote"><span>'+(n?G.to+'　'+Math.ceil(Math.max(0,remain))+' m':G.reverse?'倒挡 · 留意车后':G.cliff?'临崖慢行':'夜班邮路')+'</span>'+(runSheet.active()?'<b>'+runSheet.badge()+'</b>':hot?'<b class="'+(G.limit-G.runTime<16?'hot':'')+'">'+clock+'急件 '+Math.ceil(G.limit-G.runTime)+' s</b>':'<b>第 '+pad(meta.leg+1)+' 趟</b>')+'</div>'
  }
  function inventory(n){
    const m=practice?types.length:G.goods.reduce((a,b)=>a+b,0);
@@ -137,6 +139,11 @@ const postArt=(()=>{
  icons.meme='<path d="M4 15q8 10 16 0M5 10q3-5 5 0m5-2 5 2-4 1M2 4h20v16H2Z"/>';
  const qaIcons={page0:'star',page1:'box',page2:'group',bill:'box',KeyR:'target',KeyC:'back',KeyT:'shop',KeyY:'group',KeyB:'bell',KeyF:'van',KeyG:'gift',KeyU:'eye',KeyQ:'horn',KeyX:'back',KeyM:'wheel',KeyZ:'back',KeyI:'bolt',KeyV:'sound',KeyYard:'map',KeyH:'group',F3:'pin',F4:'star',F6:'box',dish:'cup',raise:'hand',mode:'hand',pause:'help',BracketLeft:'group',BracketRight:'box'};
  function tool(id){
+    if(id==='page3')return icon('map');
+    if(id.startsWith('shift-')){
+       const key=id.slice(6).replace(/[0-9]+$/,'');
+       return icon(({weigh:'box',light:'lamp',view:'target',safe:'box',fix:'hand',duck:'gift',puppy:'pin',ice:'gift',torch:'lamp',return:'back',keep:'van',declare:'map'})[key]||'bolt')
+    }
     if(id.startsWith('Digit'))return avatar(+id.at(-1)-1);
     const special=id.startsWith('meme')?['lamp','hand','speech','box','star','meme'][+id.at(-1)]:id.startsWith('equip')?['box','hand','bolt','eye','radio'][+id.at(-1)]:id.startsWith('borrow')?'group':null;
     return icon(qaIcons[id]||special||'bolt')

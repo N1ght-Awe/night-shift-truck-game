@@ -91,13 +91,13 @@ const stand=(()=>{
       if(i===job?s.q.accepted:!remaining(s,i)||W.owned(s,i))continue;
       spawn(s,i,true)
     }
-    streetGames.mount(s);promenadeArt.mount(s);refresh(s)
+    streetGames.mount(s);promenadeArt.mount(s);courtyard.mount(s);refresh(s)
  }
  function erase(s,o){
     if(o.task||o.freeJob)features.dispose(o.obj);
     if(o.detail)features.dispose(o.detail)
  }
- function clear(s){streetGames.clear(s);promenadeArt.clear(s)}
+ function clear(s){courtyard.clear(s);streetGames.clear(s);promenadeArt.clear(s)}
  function bay(s,o){
     if(o.freeJob)return V(1.398,.991,.48);
     if(o.stall>=6){
@@ -200,7 +200,7 @@ const stand=(()=>{
          o.p.copy(bay(s,o));o.v.set(0,0,0);o.obj.position.copy(o.p);o.obj.rotation.set(0,0,0);o.spin=0;
          if(o.cooperative)o.relayPayout=4;
          for(const key of ['flight','packed','shelf','dock','home','stall','shade','passing','lastBy','_recent','_omega','_hands','_lift','warm','born','turn','looseAt','signed','clack','boppedAt'])delete o[key];
-         goods.push(o);G.goods[i]++;G.spent+=cost;q.bought++;(v.shopping??=[]).push({o,id:q.id,cost});
+         goods.push(o);runSheet.attach(o,cost);G.goods[i]++;G.spent+=cost;q.bought++;(v.shopping??=[]).push({o,id:q.id,cost});
       }else if(i===job){q.accepted=true;s.takeJob=true}
       else{
          const type=W.kind(i);if(type==='foam')meta.up.foam=(Number(meta.up.foam)||0)+1;

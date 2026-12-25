@@ -41,6 +41,7 @@ const bazaar=(()=>{
  function look(people=true){
    const s=cur();if(!s)return null;
    const a=at(),p=eye(),d=ray();let best=1e6,out=null;
+   const parcel=courtyard.aim(s,p,d);if(parcel)return parcel;
    if(s.q&&a.lock?.task&&a.lockUntil>t&&!a.lock.hidden&&!a.lock.flight&&a.lock.p.distanceTo(p)<7.84&&!W.taken(s,a.lock))return a.lock;
    if(a.pan?.o&&!a.pan.o.dead&&!a.pan.o.hidden&&!a.pan.o.flight&&(!s.q||a.pan.o.p.distanceTo(p)<7.86))return a.pan.o;
    for(const o of s.items){
@@ -104,7 +105,8 @@ const bazaar=(()=>{
       W.say(s,'对着'+names[o.i]+'按 [ 换帽　] 贴签　·　鼠标可以拉住他',2.36);return
    }
    const a=at(),dist=eye().distanceTo(o.p),caught=o===incoming();
-   if(o.kind!=='crew'){W.take(s,o,seat);s.visits.add(o.stall)}
+   if(o.courierBox)courtyard.contact(s,o,seat);
+   else if(o.kind!=='crew'){W.take(s,o,seat);s.visits.add(o.stall)}
    const h=hands[i]={o,age:0,len:clamp(latch?1.53:dist,.67,7.75),init:dist,dist,
      reach:caught?.083:clamp(.072+dist*.023,.09,.234),carry:latch,owner:seat,side:i};
    if(o.kind!=='crew'){
@@ -126,6 +128,7 @@ const bazaar=(()=>{
    const s=cur(),h=hands[i];if(!s||!h)return;
    const o=h.o;hands[i]=null;
    if(!o||o.kind==='crew')return;
+   if(o.courierBox){if(!quiet)audio('release');return}
    if(W.taken(s,o)){const keeper=W.all(s).find(q=>q?.o===o)?.owner;
       if(keeper!=null&&keeper!==seat){o.lastBy=keeper;o.from=seat;o.relay=true;W.say(s,names[keeper]+' 抢到了'+W.title(o.stall)+'！　'+(keeper===0?'O':'F')+' 装车',1.67)}
       return
@@ -142,9 +145,11 @@ const bazaar=(()=>{
  }
  function send(action){
    const s=cur(),h=hands.find(h=>h?.o&&h.o.kind!=='crew'),o=h?.o;
+   if(o?.courierBox){if(action==='back')courtyard.resetBox(s);else courtyard.use(s,'puppy');return}
    if(!o){
      if(action==='back'){
-        const q=look(false);if(q&&!q.flight&&!q.shelf&&!W.taken(s,q)){W.back(s,q);return}
+        const q=look(false);if(q?.courierBox){courtyard.resetBox(s);return}
+        if(q&&!q.flight&&!q.shelf&&!W.taken(s,q)){W.back(s,q);return}
         const loose=s.items.find(a=>!a.shelf&&!a.flight&&!a.packed&&!W.taken(s,a));if(loose){W.back(s,loose);return}
      }
      W.say(s,seat||s.q&&!duo?'先抓货　·　瞄准按 E，或者按住鼠标':'J / K 瞄货　L 拿住',1.52);return

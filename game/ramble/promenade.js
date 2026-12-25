@@ -98,7 +98,7 @@ const promenade=(()=>{
    };
    eject(p,0,-.236,1.973,3.519);
    const w=s.street(p);
-   w.x=clamp(w.x,s.minX,14.31);w.z=clamp(w.z,-21.68,21.67);
+   w.x=clamp(w.x,s.minX,14.31);w.z=clamp(w.z,s.yardJob&&w.x>2.65?-24.48:-21.68,21.67);
    for(const b of s.peopleBlock||[])eject(w,b.x,b.z,b.rx+.296,b.rz+.302);
    // 灯架、靠站立柱、挡车桩。
    for(const z of [-9.945,0,9.945])eject(w,s.edge+.28,z,.426,.431);
@@ -263,6 +263,7 @@ const promenade=(()=>{
    return v.normalize().dot(V(-Math.sin(y)*Math.cos(r),Math.sin(r),-Math.cos(y)*Math.cos(r)))>.954?o:null
  }
  function key(s,code,b){
+   if(courtyard.key(s,code))return true;
    if(/^Digit[1-5]$/.test(code)){choose(s,+code[5]-1);return true}
    function use(){
       if(!hands.some(Boolean)&&!b.incoming()){
@@ -310,6 +311,6 @@ const promenade=(()=>{
    return false
  }
  function before(s,dt){s.dwell=(s.dwell||0)+dt;streetGames.step(s,dt)}
- function interact(s,dt){lanterns.step(s,dt);promenadeArt.step(s,dt)}
+ function interact(s,dt){lanterns.step(s,dt);promenadeArt.step(s,dt);courtyard.step(s,dt)}
  return {enter,exit,approach,marked,before,drift,interact,cycle,face,key,target,toggleSplit,human}
 })();
