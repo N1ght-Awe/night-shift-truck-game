@@ -1,7 +1,9 @@
 // 各种委托都使用本趟真实货物，是否送达仍看货物签收时的位置。途中不发钱，最后统一对账。
 const nightContract=(()=>{
  const A=shiftArt;
- let ticket=null,gate=null,band=null,unit=null,hiddenSlot=null;
+ let ticket=null,gate=null,band=null,unit=null,hiddenSlot=null,viewer=null;
+ // 暗格位于车斗靠驾驶室的一段，所有八个原始货位都在框外。
+ const cubby={x:0,z:.54,rx:.63,rz:.53};
  const delivered=b=>!!b&&!b.returned&&b.o.kind===b.kind&&onLoadBed(b.o)&&goods.includes(b.o);
  const available=b=>!!b&&!b.returned&&!b.o.dead&&b.o.kind===b.kind;
  const contract=()=>G.shift?.job;
@@ -50,7 +52,7 @@ const nightContract=(()=>{
        return '标重 '+j.ticketMass+' kg　·　'+(weight?weight.by+'称得 '+weight.word:'还没称重')+'　·　'+
         (light?light.by+'看见'+light.word:'还没照箱')+'。'+(j.decision?j.report||'已决定继续运送。':j.peak<G.total*.5?'证实异常可免费退，过半程再退扣 ¥12。':'已过半程，退件扣 ¥12。')
     }
-    if(j.code===2)return j.passed?j.report:'把标记货物拉进后斗紫框并松手。也可从'+(j.passSide<0?'左':'右')+'侧绿灯慢行申报。闯过红灯会招来追兵。';
+    if(j.code===2)return j.passed?j.report:'把标记货物拉进靠驾驶室的紫框并松手，或者停车放进保险箱。也可从'+(j.passSide<0?'左':'右')+'侧绿灯慢行申报。闯过红灯会招来追兵。';
     if(j.code===3)return '有味道的这件会引来绿耳。可以先绑好、手扶，也可以抱起收音机引走它。';
     return '剩余冷量 '+Math.ceil(j.chilled)+'%。灯线断开时制冷停摆。搭电能同时恢复车灯和制冷。冷量 ≥ 60% 多赚 ¥65。'
  }
@@ -79,7 +81,7 @@ const nightContract=(()=>{
    // 这里只报仪器读数，黄签上的决定留给车队。
    const k=h.kind,light=k==='light',word=light?(j.odd===2?'一对耳朵在动':'普通的整块影子'):j.weight+' kg';
    const text=(light?'照见':'实重 ')+word;
-   j.scans[k]={by:h.by,word};j.scan=null;j.blink=t+2.5;
+   j.scans[k]={by:h.by,word};j.scan=null;j.blink=t+2.5;j.lastScan=k;
    tell(h.by+'　'+text+'，标重 '+j.ticketMass+' kg。Tab → 货单判定',4.2);
    event(h.by+'查了'+j.b.name+'　·　'+text,who(h.by));audio('click')
  }
@@ -96,12 +98,19 @@ const nightContract=(()=>{
     if(s.locker===j.b)s.locker=null;
     j.report=(j.odd?'查实异常':'误退正品')+'　退回进价 ¥'+j.b.paid+(fee?'，违约 −¥'+fee:'，免罚');
     if(G.courier?.o===o)G.courier=null;
+    if(G.team.rig?.o===o)G.team.rig=null;
+    if(G.drink?.o===o)G.drink=null;
     if(s.care?.b===j.b)s.care=null;
+    // 签收会追溯已压带的实物。保留历史引用，实物标为退件，旧交接奖金随之失效。
+    clearProp(o);
+    if(G.sort){
+       for(let k=0;k<G.sort.rack.length;k++)if(G.sort.rack[k]?.o===o)sortClear(k);
+       G.sort.returning=G.sort.returning.filter(r=>r.o!==o)
+    }
     for(const q of G.team.jobs){
-       if(q.staged===o)q.staged=null;
+       if(q.staged===o&&!q.packed)q.staged=null;
        if(q.kind===o.kind&&!goods.some(v=>v!==o&&v.kind===o.kind&&!v.dead))q.skip=true
     }
-    clearProp(o);
     event(names[seat]+'在 '+Math.floor(j.peak)+' m 申请退件。'+j.report,seat);tell(j.report+'，签收时结算',4);audio('engage')
  }
  function use(s,id){
@@ -124,7 +133,7 @@ const nightContract=(()=>{
  function key(s,code){
    const j=s.job;
    if(j?.code===2&&code==='KeyR'&&!j.passed&&available(j.b)&&!G.edge.level&&!crew.some(c=>c.loose||c.air)&&!nightMiles.focus()&&(!thief||thief.dead)){
-      if(hands.some(h=>h?.o===j.b.o)){aimAt(V(0,.23,1.83));tell('滚轮收放，对准紫框后，Q 松手。')}
+      if(hands.some(h=>h?.o===j.b.o)){aimAt(V(cubby.x,.23,cubby.z));freeView.clearEdge();tell('滚轮收放，对准紫框后，Q 松手。')}
       else use(s,'view');
       return true
    }
@@ -144,7 +153,7 @@ const nightContract=(()=>{
  }
  function crossed(j){
     const p=j.b.o.p;
-    return (j.b.stored||!held(j.b.o)&&p.y<.83&&Math.abs(p.x)<.71&&Math.abs(p.z-1.83)<.76)&&delivered(j.b)
+    return (j.b.stored||!held(j.b.o)&&p.y<.83&&Math.abs(p.x-cubby.x)<cubby.rx&&Math.abs(p.z-cubby.z)<cubby.rz)&&delivered(j.b)
  }
  function step(s,dt){
     const j=s.job;if(!j||!j.code)return;
@@ -225,7 +234,7 @@ const nightContract=(()=>{
     if(j&&j.code){
       const ok=delivered(j.b);
       if(j.code===1){
-        if(j.b.returned)add(j.fee?'退件净额（含违约 ¥'+j.fee+'）':'退件退回进价',j.credit);
+        if(j.b.returned)add(j.decision.by+'退回 '+j.b.id+' 号'+j.b.name+(j.fee?'（含违约 ¥'+j.fee+'）':'，退还进价'),j.credit);
         else if(!ok)add('黄签未送到',0);
         else if(j.odd)add('漏报异常',-12);
         else if(j.decision)add('核实正品',42);
@@ -245,8 +254,21 @@ const nightContract=(()=>{
     A.box(ticket,.163,.114,.025,0xffd662,0,.41,0,true);
     band=A.group(root);
     for(let i=0;i<2;i++)A.box(band,.73,.012,.046,0x7bffec,0,.42*i-.21,0,true);
-    hiddenSlot=A.group(root,0,.025,1.83);
-    for(const d of [-1,1]){A.box(hiddenSlot,.05,.022,1.5,0xcd87ff,d*.71,0,0,true);A.box(hiddenSlot,1.4,.022,.05,0xcd87ff,0,0,d*.76,true)}
+    hiddenSlot=A.group(root,cubby.x,.025,cubby.z);
+    for(const d of [-1,1]){
+       A.box(hiddenSlot,.05,.022,cubby.rz*2,0xcd87ff,d*cubby.rx,0,0,true);
+       A.box(hiddenSlot,cubby.rx*2,.022,.05,0xcd87ff,0,0,d*cubby.rz,true)
+    }
+    viewer=A.group(root);
+    A.box(viewer,.57,.4,.033,0x153848,0,0,0,true);
+    A.box(viewer,.534,.366,.014,0x72e9cb,0,0,.026,true);
+    const ears=A.group(viewer);
+    A.ball(ears,.129,.082,.018,0x142539,0,-.052,.056,true);
+    for(const d of [-1,1]){
+       A.ball(ears,.042,.116,.018,0x142539,.063*d,.04,.055,true).rotation.z=-d*.26;
+       A.ball(ears,.014,.014,.01,0xfddf86,.054*d,-.046,.077,true)
+    }
+    viewer.userData.ears=ears;viewer.userData.solid=A.box(viewer,.32,.18,.023,0x142539,0,0,.055,true);
     gate=A.group(scene);
     for(const d of [-1,1]){
        A.box(gate,.156,5.43,.26,0x384059,d*3.7,2.65,0);
@@ -265,7 +287,7 @@ const nightContract=(()=>{
     for(const d of [-1,1])A.box(unit,.066,.06,.068,d>0?0xff533a:0x537ccc,.114*d,.209);
     A.box(unit,.252,.105,.022,0xbfffc6,0,0,-.168,true)
  }
- function hide(){if(ticket)for(const m of [ticket,gate,band,unit,hiddenSlot])m.visible=false}
+ function hide(){if(ticket)for(const m of [ticket,gate,band,unit,hiddenSlot,viewer])m.visible=false}
  function draw(s){
     if(!ticket)create();hide();const j=s.job;
     if(!j)return;
@@ -274,6 +296,8 @@ const nightContract=(()=>{
     const a=j.b.o;
     if(j.code===2&&!j.passed){
        hiddenSlot.visible=true;
+       const border=A.mat(crossed(j)?0x72f6c4:0xcd87ff,true);
+       for(const edge of hiddenSlot.children)edge.material=border;
        if(Math.abs(G.s-j.checkAt)<106){
          const p=road.pose(j.checkAt);
          gate.visible=true;gate.rotation.y=p.yaw;gate.position.set(p.x,p.y,p.z);
@@ -283,6 +307,11 @@ const nightContract=(()=>{
     ticket.visible=j.code!==1||!j.decision;ticket.position.copy(a.p);ticket.rotation.y=Math.atan2(crew[seat].p.x-a.p.x,crew[seat].p.z-a.p.z);
     ticket.children[0].material=A.mat([0,0xffdf6b,0xc295ff,0xb0ff79,0x83e1ff][j.code],true);
     if(j.scan){band.visible=true;band.position.copy(a.p);band.position.y+=.153*Math.sin(t*9);band.rotation.y=t*3}
+    if(j.code===1&&!j.decision&&(j.scan?.kind==='light'&&j.scan.p>.38||j.lastScan==='light'&&j.blink>t)){
+       viewer.visible=true;viewer.position.copy(a.p);viewer.position.y+=a.h+.42;viewer.rotation.y=ticket.rotation.y;
+       viewer.userData.ears.visible=j.odd===2;viewer.userData.ears.rotation.z=.13*Math.sin(t*14);
+       viewer.userData.solid.visible=j.odd!==2
+    }
  }
  return {start,actions,page,use,flag,key,bait,step,nudge,settle,hide,draw}
 })();

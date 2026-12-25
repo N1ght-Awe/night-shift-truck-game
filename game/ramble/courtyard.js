@@ -185,7 +185,7 @@ const courtyard=(()=>{
        if(a.last!==step){a.nip++;a.last=step;audio('click');if(a.nip>=4)escape(s,id)}
        return true
     }
-    if(code==='KeyX'&&W.taken(s,o)){resetBox(s);return true}
+    if(code==='KeyX'&&hands.some(h=>h?.o===o)){resetBox(s);return true}
     const index=hands.findIndex(h=>h?.o===o);
     if(code==='KeyE'||code==='KeyL'){
        if(index>=0){
@@ -239,7 +239,7 @@ const courtyard=(()=>{
        if(!held&&pad&&w.y<.68&&o.v.length()<1.13){
           const courier=crew[o.lastBy],cw=courier&&s.street(courier.p);
           if(cw&&inside(cw)&&cw.x>7.52){
-             q.delivered=o.dead=true;q.by=o.lastName;q.paid=36;a.label.visible=false;
+             a.justSigned=q.delivered=o.dead=true;q.by=o.lastName;q.paid=36;a.label.visible=false;
              o.p.copy(a.landing);a.mat.material=A.mat(0x30c892,true);audio('cash');
              notice(s,q.by+'把鞋盒放到门垫上了！现在可以拉人。',o.lastBy)
           }else if(a.busy<t){W.say(s,'收件人要当面签收。送件人得先走进院里。');a.busy=t+3}
@@ -263,7 +263,7 @@ const courtyard=(()=>{
        if(d<dist){person=c;dist=d}
     }
     const target=person?s.street(person.p):null;
-    if(q.delivered&&!q.out&&all.every(c=>!inside(s.street(c.p)))){q.out=true;q.paid+=5;notice(s,'全员出了院门，裤腿还在！另奖 ¥5',s.player)}
+    if(q.delivered&&!q.out&&a.justSigned&&all.every(c=>!inside(s.street(c.p)))){q.out=true;q.paid+=5;notice(s,'全员出了院门，裤腿还在！另奖 ¥5',s.player)}
     if(a.bite>=0){
        const bitten=crew[a.bite],p=s.street(bitten.p);
        if(!inside(p))escape(s,bitten.i);
@@ -273,7 +273,7 @@ const courtyard=(()=>{
           if(t>a.free){escape(s,bitten.i);q.stalled=true}
        }
     }
-    const chase=target&&t>=a.rest&&t>=a.lure;
+    const chase=!q.out&&target&&t>=a.rest&&t>=a.lure;
     if(a.bite<0){
        const point=t<a.lure?a.duck.position:chase?target:V(9.3+.7*Math.sin(t*1.23),.19,Z+1.98);
        const v=point.clone().sub(a.pet).setY(0);
@@ -314,7 +314,7 @@ const courtyard=(()=>{
  function receipt(s){
     if(!s?.yardJob)return '';
     const q=s.yardJob.q;
-    return '<span>小院　'+(q.delivered?'✓ +¥'+q.paid:'沿灯笼走 · F5')+(q.helpers.length?'　救场 +¥6':'')+(q.used?'　玩具鸭 −¥8':'')+'</span>'
+    return '<span>小院　'+(q.delivered?'✓ +¥'+q.paid:'沿灯笼走 · F5')+(q.delivered&&q.helpers.length?'　救场 +¥6':'')+(q.used?'　玩具鸭 −¥8':'')+'</span>'
  }
  return {mount,practiceAtGate,step,key,aim,contact,resetBox,goal,actions,use,hud,clear,hideHud,receipt}
 })();

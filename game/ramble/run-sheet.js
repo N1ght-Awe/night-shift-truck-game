@@ -22,11 +22,12 @@ const runSheet=(()=>{
     G.limit=0;
     if(preview)s.plan={type:0,name:'临时试送',level:0,weather:0,forecast:'晴夜',fault:false};
     for(const o of goods)attach(o);
+    if(!linked)nightContract.start(s);
     if(!linked&&meta.up.locker){
-       const best=s.records.slice().sort((a,b)=>rank(b)-rank(a))[0];
+       const manual=s.job?.code===2||s.job?.code===3;
+       const best=s.records.filter(b=>!manual||s.job.b!==b).sort((a,b)=>rank(b)-rank(a))[0];
        if(best)store(best,true)
     }
-    if(!linked)nightContract.start(s);
     weatherFront.start(s);
     if(linked)return;
     if(s.records.length)note('按成色结账　·　Tab 看货单，破了包装能补。'+(s.locker?'保险箱里是'+s.locker.name+'。':''),4.3)
@@ -158,8 +159,7 @@ const runSheet=(()=>{
  }
  function key(code){
     if(!active()||G.gate||G.fall||G.edge.level||G.supply?.open||crew[seat].loose||G.invite||G.act)return false;
-    if(weatherFront.key(G.shift,code)||nightContract.key(G.shift,code))return true;
-    if(dropRing.key(code))return true;
+    if(weatherFront.key(G.shift,code)||dropRing.key(code)||nightContract.key(G.shift,code))return true;
     const b=point()?.bill;
     if(code==='KeyF'&&b?.torn&&!loss(b)&&!['soda','radio'].includes(b.kind)&&!outfit.heldKit()&&!duty()){
        patch(b);return true

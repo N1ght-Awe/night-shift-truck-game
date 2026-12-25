@@ -557,7 +557,7 @@ const nightMiles=(()=>{
    else if(c?.state===2){focus='瞄准橙色邮圈　'+Math.max(0,Math.ceil(c.to-G.s))+' m';key='投'}
    if(human&&j.alert[2]!==seat){focus=names[j.alert[2]]+'　'+calls[j.alert[0]]+'　'+Math.max(0,Math.ceil(j.alert[1]-G.s))+' m';key='报';small='同伴报路';ink='#a6f0c4'}
    const liveJob=dropRing.nudge()||runSheet.nudge();
-   if(liveJob&&!G.fall&&!G.edge.level&&!crew.some(c=>c.air&&c.loose)&&!near&&!(human&&j.alert[2]!==seat)){
+   if(liveJob&&j.tipTo<=t&&!G.fall&&!G.edge.level&&!crew.some(c=>c.air&&c.loose)&&!near&&!(human&&j.alert[2]!==seat)){
       [key,focus,small,ink]=liveJob
    }
    const badge=j.kind?kind.title:weatherFront.label()||'干燥';

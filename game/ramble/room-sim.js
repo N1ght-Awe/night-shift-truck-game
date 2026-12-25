@@ -166,7 +166,6 @@ const roomSim=(()=>{
  function press(n,action,value){
    const c=crew[seat],s=G.bazaar,k=states[seat];
    if(!c||!k)return;
-   if(!s&&['seal','torch','wires','head'].includes(action)){fleetBill.command(action,value);return}
    if(action==='down'){
       if(hands[n]){k.continuing[n]=null;release(n);k.buttons[n]=-1;return}
       if(c.flight){k.buttons[n]=t;return}

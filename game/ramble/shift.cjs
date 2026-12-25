@@ -21,6 +21,7 @@ module.exports=({insert,sub,patch})=>{
  let rush=review?review.premium:items.some(Boolean)&&G.runTime<=G.limit?25:0;
  if(review)gross-=review.discount;`);
  sub('game','receipt={...G,enroute,nightPlate,log,','receipt={...G,review,enroute,nightPlate,log,');
+ sub('game','j=>j.packed&&onLoadBed(j.staged)','j=>j.packed&&j.staged&&onLoadBed(j.staged)');
  sub('game','net=nightPlate[2]+gross','net=(review?.reward.net||0)+nightPlate[2]+gross');
  sub('game','meta.cash+=nightPlate[2]+gross','meta.cash+=(review?.reward.net||0)+nightPlate[2]+gross');
  // 违约和拆件费用只扣到钱包为零，免得余额不足又接不了免费代送。
@@ -69,7 +70,9 @@ module.exports=({insert,sub,patch})=>{
  const room=(a,b)=>patch('ramble/room-sim.js',a,b);
  const link=(a,b)=>patch('ramble/car-link.js',a,b);
  room("'meme','vote','dish']", "'meme','vote','dish','mailShot','seal','torch','wires','head']");
- room("if(action==='fixTire'&&!s){","if(action==='mailShot'&&!s){dropRing.toss();return}if(action==='fixTire'&&!s){");
+ room("if(action==='fixTire'&&!s){",`if(!s&&['seal','torch','wires','head'].includes(action)){fleetBill.command(action,value);return}
+   if(action==='mailShot'&&!s){dropRing.toss();return}
+   if(action==='fixTire'&&!s){`);
  room('x.length===10&&Number.isInteger(x[9])', 'x.length===11&&fleetBill.valid(x[10])&&Number.isInteger(x[9])');
  room('nightMiles.summary()])','nightMiles.summary(),fleetBill.receipt()])');
  room('const b=L.node,tools=(!yard','const b=L.node,tools=fleetBill.tools(b)+(!yard');
